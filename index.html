@@ -1,0 +1,3223 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="canopy">
+  <title>公民勇士試煉 — 九上公民第5單元：貨幣與支付方式的演進</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Canopy base tokens (earth strata & colored-pencil paper) */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+      --surface-paper: #fdfaf4;
+
+      /* Ink */
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      /* Lines */
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      /* Accents */
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
+      --on-error: #ffffff;
+      --error-container: #fae1df;
+      --on-error-container: #7a1c1a;
+
+      /* Data & RPG colored-pencil art palette tokens */
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+
+      --pencil-ink: #34302c;
+      --pencil-ink-soft: #5c544b;
+      --pencil-cream: #fbf5e8;
+      --pencil-gold: #d9a036;
+      --pencil-gold-light: #f6df98;
+      --pencil-gold-deep: #966415;
+      --pencil-magic: #74558d;
+      --pencil-magic-light: #d7c7e6;
+      --pencil-wood: #a36c41;
+      --pencil-wood-dark: #6e4524;
+      --pencil-wood-light: #d6a97e;
+      --pencil-rose: #d97a76;
+      --pencil-rose-light: #f6c4be;
+      --pencil-sky: #6f94a6;
+      --pencil-sky-light: #cfe2eb;
+      --pencil-ember: #d4693b;
+      --pencil-ember-light: #f4b68c;
+      --pencil-wolf: #7b8085;
+      --pencil-wolf-light: #cdd1d4;
+      --pencil-oni: #5c6985;
+      --pencil-oni-light: #aeb8cc;
+      --pencil-demon: #4c3b5c;
+      --pencil-demon-cloak: #8c3442;
+      --pencil-potion: #4aa36c;
+      --pencil-potion-light: #b6ebc7;
+
+      /* Semantic */
+      --positive: #366948;
+      --warning: #8f5822;
+      --focus: #366948;
+
+      /* Fonts (Non-Latin zh-Hant listed first per typography rules) */
+      --font-headline: 'Noto Serif TC', 'Literata', serif;
+      --font-body: 'Noto Sans TC', 'Nunito Sans', sans-serif;
+      --font-label: 'Noto Sans TC', 'Geist Mono', monospace;
+      --font-mono: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.08rem + 0.55vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 0.98rem + 0.3vw, 1.2rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.18vw, 1.05rem);
+      --label-size: 0.78rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-xl: 1.25rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.10);
+      --shadow-pencil: 2px 3px 0 rgb(52 48 44 / 0.14);
+      --border-soft: 1px solid rgb(203 197 184 / 0.75);
+      --border-sketch: 2px solid rgb(74 82 75 / 0.45);
+      --focus-glow: 0 0 0 3px rgb(54 105 72 / 0.35);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle hand-drawn sketchbook paper dot/grain pattern */
+    body {
+      background-image:
+        radial-gradient(rgb(143 88 34 / 0.05) 1px, transparent 1px),
+        radial-gradient(rgb(54 105 72 / 0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header & Cycle Strip (Canopy Defining Treatment #2) */
+    .adventure-header {
+      display: grid;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 2px dashed var(--outline-variant);
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .title-block {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .kicker-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      width: fit-content;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 900;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: var(--subhead-size);
+      max-width: 65ch;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Canopy 5-Stage Almanac / Quest Strip */
+    .quest-strip {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .quest-strip-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+    }
+
+    .stage-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      flex: 1;
+      justify-content: flex-end;
+    }
+
+    .stage-cell {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+      font-size: 0.84rem;
+      font-weight: 600;
+      border: 1.5px solid transparent;
+      transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .stage-cell.is-done {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .stage-cell.is-active {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary);
+      font-weight: 700;
+    }
+
+    .stage-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      opacity: 0.9;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 2px solid transparent;
+      font-size: var(--body-size);
+      font-weight: 700;
+      cursor: pointer;
+      transition:
+        background-color var(--dur-micro) var(--ease-out),
+        transform var(--dur-micro) var(--ease-out),
+        box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn:disabled {
+      opacity: 0.52;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pencil);
+    }
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: 3px 4px 0 rgb(52 48 44 / 0.22);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn-tertiary {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary);
+    }
+
+    .btn-danger-soft {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-color: var(--error);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.9rem;
+    }
+
+    /* Cards (Canopy Loam & Pale-leaf Highlight) */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 1.5px solid var(--outline-variant);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .card.is-leaf-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    .card.is-paper {
+      background: var(--surface-paper);
+      border: 2px solid var(--pencil-ink-soft);
+      box-shadow: var(--shadow-pencil);
+    }
+
+    /* HUD Bar */
+    .hud-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: stretch;
+    }
+
+    .hud-stat {
+      background: var(--surface-paper);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .hud-icon {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hud-info {
+      flex: 1;
+      display: grid;
+      gap: 2px;
+    }
+
+    .hud-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .hud-value {
+      font-family: var(--font-mono);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hp-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      border: 1px solid var(--outline-variant);
+      margin-top: 2px;
+    }
+
+    .hp-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      transition: width var(--dur-long) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .hp-fill.is-mid { background: var(--tertiary); }
+    .hp-fill.is-low { background: var(--error); }
+
+    .hud-bag {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--surface-paper);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .bag-item-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline-variant);
+      color: var(--on-surface);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .bag-item-btn:hover:not(:disabled) {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .bag-item-btn:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    .bag-pill-static {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    /* Main Battle Workspace */
+    .battle-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+    }
+
+    .arena-stage {
+      position: relative;
+      background: linear-gradient(180deg, var(--surface-paper) 0%, var(--surface-container-low) 100%);
+      border: 2px solid var(--pencil-ink-soft);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-pencil);
+      overflow: hidden;
+    }
+
+    .arena-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .stage-title-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: 1px solid var(--outline-variant);
+    }
+
+    .arena-combatants {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center;
+      gap: var(--space-md);
+      position: relative;
+      padding: var(--space-sm) 0;
+    }
+
+    .combatant-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-sm);
+      position: relative;
+    }
+
+    .combatant-sprite {
+      width: clamp(120px, 24vw, 176px);
+      height: clamp(120px, 24vw, 176px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+
+    .combatant-sprite.is-casting {
+      animation: castForward 420ms var(--ease-out);
+    }
+
+    .combatant-sprite.is-hit {
+      animation: gentleShake 380ms var(--ease-out);
+    }
+
+    .combatant-sprite.is-monster-attack {
+      animation: monsterLunge 420ms var(--ease-out);
+    }
+
+    .combatant-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: var(--on-surface);
+    }
+
+    .combatant-sub {
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+    }
+
+    .monster-hp-wrap {
+      width: min(220px, 100%);
+      display: grid;
+      gap: 4px;
+    }
+
+    .monster-hp-text {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .arena-vs {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-width: 72px;
+    }
+
+    .vs-badge {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: 1.15rem;
+      color: var(--tertiary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      border: 2px dashed var(--tertiary);
+      background: var(--surface-paper);
+    }
+
+    .combat-float-msg {
+      min-height: 28px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+      text-align: center;
+    }
+
+    .combat-float-msg.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .combat-float-msg.is-good {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .combat-float-msg.is-bad {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    .combat-float-msg.is-heal {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    /* Question Panel */
+    .question-card {
+      background: var(--surface-paper);
+      border: 2px solid var(--pencil-ink-soft);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-pencil);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .question-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .q-badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .q-number-pill {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 3px var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .q-topic-pill {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 3px var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+
+    .q-reward-hint {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    .question-stem {
+      margin: 0;
+      font-size: clamp(1.06rem, 1rem + 0.35vw, 1.24rem);
+      font-weight: 700;
+      line-height: 1.6;
+      color: var(--on-surface);
+      max-width: 72ch;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 54px;
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-align: left;
+      font-size: 0.98rem;
+      font-weight: 500;
+      line-height: 1.5;
+      cursor: pointer;
+      transition:
+        background-color var(--dur-micro) var(--ease-out),
+        border-color var(--dur-micro) var(--ease-out),
+        transform var(--dur-micro) var(--ease-out),
+        box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-paper);
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .option-btn.is-correct {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+    .option-btn.is-correct .option-letter {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .option-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-error-container);
+    }
+    .option-btn.is-wrong .option-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Feedback Banner */
+    .feedback-panel {
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      border: 2px solid transparent;
+    }
+
+    .feedback-panel.is-correct {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    .feedback-panel.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-error-container);
+    }
+
+    .feedback-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .feedback-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .feedback-answer-box {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-paper);
+      color: var(--on-surface);
+      border: 1.5px solid var(--outline-variant);
+      font-weight: 700;
+    }
+
+    .feedback-explain {
+      margin: 0;
+      font-size: 0.94rem;
+      line-height: 1.55;
+    }
+
+    .feedback-actions {
+      display: flex;
+      justify-content: flex-end;
+      padding-top: var(--space-xs);
+    }
+
+    /* Wooden Shop View */
+    .shop-container {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .shop-banner-card {
+      background: var(--surface-paper);
+      border: 2px solid var(--pencil-wood-dark);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-pencil);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .shop-visual-wrap {
+      width: 100%;
+      max-height: 210px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .shop-visual-wrap svg {
+      width: 100%;
+      max-width: 680px;
+      height: auto;
+    }
+
+    .shop-greeting {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+      border: 1.5px solid var(--tertiary);
+    }
+
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .shop-item-card {
+      background: var(--surface-paper);
+      border: 2px solid var(--pencil-wood);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-soft);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .shop-item-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft-hover);
+    }
+
+    .shop-item-art {
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      border: 1px dashed var(--outline-variant);
+      padding: var(--space-sm);
+    }
+
+    .shop-item-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .shop-item-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .shop-owned-tag {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+
+    .shop-item-desc {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+    }
+
+    .shop-item-footer {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .shop-price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      color: var(--tertiary);
+    }
+
+    .price-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+    }
+
+    .shop-continue-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+    }
+
+    /* Summary & Result Screen */
+    .result-hero {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: var(--space-lg);
+      background: var(--surface-paper);
+      border: 2px solid var(--pencil-ink-soft);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-pencil);
+    }
+
+    .result-art {
+      width: 150px;
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .metric-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      border: 1.5px solid var(--outline-variant);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .metric-card.is-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    .metric-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .metric-card.is-highlight .metric-label {
+      color: var(--on-primary-container);
+    }
+
+    .metric-num {
+      font-family: var(--font-headline);
+      font-size: 1.85rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+
+    .stage-breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .stage-summary-card {
+      background: var(--surface-paper);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .review-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .review-item {
+      background: var(--surface-paper);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .review-item.is-wrong-log {
+      border-left: 5px solid var(--error);
+    }
+
+    .review-item.is-correct-log {
+      border-left: 5px solid var(--primary);
+    }
+
+    .codex-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .filter-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1.5px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-pill.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Keyframes */
+    @keyframes castForward {
+      0% { transform: translateX(0) scale(1); }
+      40% { transform: translateX(24px) scale(1.06); }
+      100% { transform: translateX(0) scale(1); }
+    }
+
+    @keyframes monsterLunge {
+      0% { transform: translateX(0) scale(1); }
+      40% { transform: translateX(-24px) scale(1.06); }
+      100% { transform: translateX(0) scale(1); }
+    }
+
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px) rotate(-2deg); }
+      50% { transform: translateX(8px) rotate(2deg); }
+      80% { transform: translateX(-4px); }
+    }
+
+    @container (max-width: 520px) {
+      .arena-combatants {
+        grid-template-columns: 1fr 1fr;
+      }
+      .arena-vs {
+        grid-column: 1 / -1;
+        order: 3;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .arena-combatants {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-sm);
+      }
+      .arena-vs {
+        grid-column: 1 / -1;
+        order: 3;
+      }
+      .result-hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .result-art {
+        margin: 0 auto;
+      }
+      .stage-cells {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <header class="adventure-header">
+      <div class="header-top">
+        <div class="title-block">
+          <span class="kicker-badge">九年級上學期公民第 5 單元・奇幻冒險練習</span>
+          <h1>公民勇士試煉：貨幣與支付方式的演進</h1>
+          <p class="subtitle">化身可愛見習魔法師，運用「貨幣與金融 40 題題庫」挑戰五關奇幻魔物，累積金幣補給戰力，完成試煉！</p>
+        </div>
+        <div class="header-actions">
+          <button type="button" id="btn-toggle-codex" class="btn btn-secondary btn-sm" onclick="toggleCodexView()">
+            <span id="codex-btn-icon" aria-hidden="true"></span>
+            <span id="codex-btn-label">題庫圖鑑 (40題)</span>
+          </button>
+          <button type="button" id="btn-reset-game" class="btn btn-danger-soft btn-sm" onclick="handleResetClick(this)">
+            重新開始試煉
+          </button>
+        </div>
+      </div>
+
+      <div class="quest-strip" aria-label="冒險關卡進度">
+        <span class="quest-strip-label">冒險里程碑</span>
+        <div class="stage-cells" id="stage-progress-cells"></div>
+      </div>
+    </header>
+
+    <!-- Player HUD -->
+    <section class="hud-bar" id="player-hud" aria-label="冒險者狀態列">
+      <div class="hud-stat">
+        <div class="hud-icon" id="hud-icon-heart" aria-hidden="true"></div>
+        <div class="hud-info">
+          <span class="hud-label">魔法師生命值</span>
+          <span class="hud-value" id="hud-hp-text">100 / 100 HP</span>
+          <div class="hp-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" id="hud-hp-bar-wrap">
+            <div class="hp-fill" id="hud-hp-fill" style="width: 100%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-stat">
+        <div class="hud-icon" id="hud-icon-wand" aria-hidden="true"></div>
+        <div class="hud-info">
+          <span class="hud-label">魔法攻擊力</span>
+          <span class="hud-value" id="hud-atk-text">25 點傷害</span>
+        </div>
+      </div>
+
+      <div class="hud-stat">
+        <div class="hud-icon" id="hud-icon-coin" aria-hidden="true"></div>
+        <div class="hud-info">
+          <span class="hud-label">冒險金幣</span>
+          <span class="hud-value" id="hud-gold-text">0 金幣</span>
+        </div>
+      </div>
+
+      <div class="hud-bag" aria-label="冒險背包道具">
+        <button type="button" class="bag-item-btn" id="btn-use-potion" onclick="usePotion()">
+          <span id="bag-icon-potion" aria-hidden="true"></span>
+          <span>回血藥水 ×<span id="hud-potion-count">0</span></span>
+        </button>
+        <div class="bag-pill-static" title="生命歸零時自動發動，恢復 50 HP">
+          <span id="bag-icon-talisman" aria-hidden="true"></span>
+          <span>復活符 ×<span id="hud-talisman-count">0</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- View 1: Battle Arena -->
+    <main id="view-battle" class="battle-layout">
+      <section class="arena-stage" aria-label="對戰舞台">
+        <div class="arena-header-row">
+          <span class="stage-title-pill" id="arena-stage-badge">第 1 關・迷霧野狼</span>
+          <span class="q-reward-hint" id="arena-stage-theme">主題：貨幣起源與基本特性</span>
+        </div>
+
+        <div class="arena-combatants">
+          <div class="combatant-box">
+            <div class="combatant-sprite" id="mage-sprite"></div>
+            <div class="combatant-name">見習魔法師・小貝</div>
+            <div class="combatant-sub" id="mage-status-sub">準備施法中</div>
+          </div>
+
+          <div class="arena-vs">
+            <span class="vs-badge">VS</span>
+            <div class="combat-float-msg" id="combat-float-msg" aria-live="polite"></div>
+          </div>
+
+          <div class="combatant-box">
+            <div class="combatant-sprite" id="monster-sprite"></div>
+            <div class="combatant-name" id="monster-name">迷霧野狼</div>
+            <div class="monster-hp-wrap">
+              <div class="monster-hp-text">
+                <span>魔物體力</span>
+                <span id="monster-hp-text">100 / 100</span>
+              </div>
+              <div class="hp-track">
+                <div class="hp-fill is-low" id="monster-hp-fill" style="width: 100%;"></div>
+              </div>
+            </div>
+            <div class="combatant-sub" id="monster-atk-sub">反擊傷害：15 HP</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="question-card" id="question-panel" aria-label="答題區">
+        <div class="question-meta">
+          <div class="q-badge-group">
+            <span class="q-number-pill" id="q-number-pill">第 1 題</span>
+            <span class="q-topic-pill" id="q-topic-pill">主題標籤</span>
+          </div>
+          <span class="q-reward-hint" id="q-reward-hint">答對造成 25 傷害・獲得 20 金幣</span>
+        </div>
+
+        <h2 class="question-stem" id="question-stem">題目載入中…</h2>
+
+        <div class="options-grid" id="options-grid" role="group" aria-label="四選一選項"></div>
+
+        <div class="feedback-panel hidden" id="feedback-panel" aria-live="polite">
+          <div class="feedback-header">
+            <span class="feedback-title" id="feedback-title">結果</span>
+          </div>
+          <div class="feedback-answer-box hidden" id="feedback-correct-box"></div>
+          <p class="feedback-explain" id="feedback-explain"></p>
+          <div class="feedback-actions">
+            <button type="button" class="btn btn-primary" id="btn-next-step" onclick="proceedAfterAnswer()">
+              下一題繼續冒險
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- View 2: Wooden Shop -->
+    <section id="view-shop" class="shop-container hidden" aria-label="木造商店">
+      <div class="shop-banner-card">
+        <div class="shop-visual-wrap" id="shop-banner-svg" aria-hidden="true"></div>
+        <div class="shop-greeting">
+          <div>
+            <strong id="shop-headline">恭喜擊退魔物！歡迎來到森之木造補給商店</strong>
+            <div id="shop-subtext" style="font-size: 0.92rem; margin-top: 4px;">
+              你可以用答題贏來的金幣購買補給道具，準備迎接下一關的挑戰。
+            </div>
+          </div>
+          <div id="shop-inline-msg" style="font-weight: 700;"></div>
+        </div>
+      </div>
+
+      <div class="shop-grid">
+        <article class="shop-item-card">
+          <div>
+            <div class="shop-item-art" id="shop-art-potion" aria-hidden="true"></div>
+            <div class="shop-item-title-row" style="margin-top: var(--space-md);">
+              <h3 class="shop-item-title">回血藥水</h3>
+              <span class="shop-owned-tag">持有：<span id="shop-owned-potion">0</span></span>
+            </div>
+            <p class="shop-item-desc">草本魔法師特調的薄荷森林藥水，使用後可立刻回復 40 點生命值（上限 100 HP），戰鬥或商店皆可使用。</p>
+          </div>
+          <div class="shop-item-footer">
+            <div class="shop-price-row">
+              <span>單價</span>
+              <span class="price-badge"><span class="coin-inline" aria-hidden="true"></span> 30 金幣</span>
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-buy-potion" onclick="buyShopItem('potion')">
+              購買回血藥水 (30 金幣)
+            </button>
+          </div>
+        </article>
+
+        <article class="shop-item-card">
+          <div>
+            <div class="shop-item-art" id="shop-art-crystal" aria-hidden="true"></div>
+            <div class="shop-item-title-row" style="margin-top: var(--space-md);">
+              <h3 class="shop-item-title">攻擊水晶</h3>
+              <span class="shop-owned-tag">已強化：<span id="shop-owned-crystal">0</span> 次</span>
+            </div>
+            <p class="shop-item-desc">閃耀暖陽琥珀光輝的魔力結晶，購買後立刻鑲嵌於法杖，永久提升魔法攻擊力 +10 點傷害！</p>
+          </div>
+          <div class="shop-item-footer">
+            <div class="shop-price-row">
+              <span>單價</span>
+              <span class="price-badge"><span class="coin-inline" aria-hidden="true"></span> 45 金幣</span>
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-buy-crystal" onclick="buyShopItem('crystal')">
+              購買攻擊水晶 (45 金幣)
+            </button>
+          </div>
+        </article>
+
+        <article class="shop-item-card">
+          <div>
+            <div class="shop-item-art" id="shop-art-talisman" aria-hidden="true"></div>
+            <div class="shop-item-title-row" style="margin-top: var(--space-md);">
+              <h3 class="shop-item-title">復活符</h3>
+              <span class="shop-owned-tag">持有：<span id="shop-owned-talisman">0</span></span>
+            </div>
+            <p class="shop-item-desc">繪有古代守護封印的金色紙符。當魔法師 HP 歸零時自動發動，抵擋敗北並恢復 50 點生命值！</p>
+          </div>
+          <div class="shop-item-footer">
+            <div class="shop-price-row">
+              <span>單價</span>
+              <span class="price-badge"><span class="coin-inline" aria-hidden="true"></span> 60 金幣</span>
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-buy-talisman" onclick="buyShopItem('talisman')">
+              購買復活符 (60 金幣)
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <div class="card shop-continue-bar">
+        <span id="shop-next-preview" style="font-weight: 700;">下一關預告：赤沙毒蠍正在沙漠關卡等著你！</span>
+        <button type="button" class="btn btn-tertiary" id="btn-leave-shop" onclick="enterNextStageFromShop()">
+          整備完成，前往下一關
+        </button>
+      </div>
+    </section>
+
+    <!-- View 3: Victory or Defeat Result Screen -->
+    <section id="view-result" class="battle-layout hidden" aria-label="試煉成績結算">
+      <div class="result-hero">
+        <div class="result-art" id="result-art-svg" aria-hidden="true"></div>
+        <div style="display: grid; gap: var(--space-sm);">
+          <span class="kicker-badge" id="result-rank-badge">公民試煉結算</span>
+          <h2 id="result-title" style="margin: 0; font-family: var(--font-headline); font-size: var(--headline-size);">試煉結果</h2>
+          <p id="result-summary-text" style="margin: 0; color: var(--on-surface-variant); max-width: 62ch;"></p>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xs);">
+            <button type="button" class="btn btn-primary" onclick="restartEntireGame()">重新挑戰 5 關試煉</button>
+            <button type="button" class="btn btn-secondary" onclick="exportWrongNotes()">匯出錯題複習筆記 (.txt)</button>
+            <button type="button" class="btn btn-tertiary" onclick="toggleCodexView()">查看完整 40 題題庫圖鑑</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-card is-highlight">
+          <span class="metric-label">答題正確率</span>
+          <span class="metric-num" id="res-accuracy">0%</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">答對 / 總作答題數</span>
+          <span class="metric-num" id="res-counts">0 / 0</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">通關進度</span>
+          <span class="metric-num" id="res-stages">0 / 5 關</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">累積獲得金幣</span>
+          <span class="metric-num" id="res-total-gold">0</span>
+        </div>
+      </div>
+
+      <div class="card" style="display: grid; gap: var(--space-md);">
+        <h3 style="margin: 0; font-family: var(--font-headline);">各關卡主題表現</h3>
+        <div class="stage-breakdown-grid" id="res-stage-breakdown"></div>
+      </div>
+
+      <div class="card" style="display: grid; gap: var(--space-md);">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+          <h3 style="margin: 0; font-family: var(--font-headline);">答題紀錄與錯題複習</h3>
+          <span id="res-wrong-count-label" style="font-size: 0.9rem; color: var(--on-surface-variant); font-weight: 700;"></span>
+        </div>
+        <div class="review-list" id="res-review-list"></div>
+      </div>
+    </section>
+
+    <!-- View 4: 40-Question Codex -->
+    <section id="view-codex" class="battle-layout hidden" aria-label="40題公民知識題庫圖鑑">
+      <div class="card is-paper" style="display: grid; gap: var(--space-md);">
+        <div class="codex-filter-row">
+          <div>
+            <h2 style="margin: 0; font-family: var(--font-headline);">貨幣與金融 40 題題庫圖鑑</h2>
+            <p style="margin: 4px 0 0; color: var(--on-surface-variant); font-size: 0.92rem;">
+              依五關主題整理全部 40 題重點與解析，方便考前快速複習。
+            </p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="toggleCodexView()">返回試煉冒險</button>
+        </div>
+
+        <div class="filter-pills" id="codex-filters">
+          <button type="button" class="filter-pill is-active" onclick="setCodexFilter('all', this)">全部 40 題</button>
+          <button type="button" class="filter-pill" onclick="setCodexFilter('1', this)">1. 貨幣起源與法定貨幣</button>
+          <button type="button" class="filter-pill" onclick="setCodexFilter('2', this)">2. 貨幣價值與通膨</button>
+          <button type="button" class="filter-pill" onclick="setCodexFilter('3', this)">3. 央行與貨幣功能</button>
+          <button type="button" class="filter-pill" onclick="setCodexFilter('4', this)">4. 多元支付工具</button>
+          <button type="button" class="filter-pill" onclick="setCodexFilter('5', this)">5. 資安與外匯匯率</button>
+        </div>
+      </div>
+
+      <div class="review-list" id="codex-list"></div>
+    </section>
+
+    <footer style="padding: var(--space-md) 0; color: var(--on-surface-variant); font-size: 0.85rem; border-top: 1px dashed var(--outline-variant);">
+      資料來源：筆記本「貨幣與金融40題題庫」（九年級上學期公民第5單元：貨幣與支付方式的演進）。所有角色與道具圖像皆為手繪彩色鉛筆向量插畫。
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. 40-QUESTION CIVICS BANK (Grounded 100% in source table)
+    // =========================================================================
+    const QUESTION_BANK = [
+      // Stage 1: 野狼 (Q1-Q8)
+      {
+        id: 1,
+        stage: 1,
+        topic: `貨幣演進・以物易物`,
+        q: `早期人類採取「以物易物」的方式交換物品，這種交易方式最常面臨下列何種缺點？`,
+        correct: `不易找到願意交換的對象且缺乏衡量價值的標準`,
+        wrong: [
+          `必須負擔高額的銀行手續費與跨國匯兌成本`,
+          `容易因為印製過多而導致嚴重的通貨膨脹`,
+          `必須仰賴網路與電力設備才能完成商品交換`
+        ],
+        explain: `以物易物需要「慾望的雙重巧合」（雙方剛好需要對方的物品），且缺乏共同的計價單位，交易相當不便。`
+      },
+      {
+        id: 2,
+        stage: 1,
+        topic: `貨幣演進・發明目的`,
+        q: `從人類歷史的發展來看，人們不斷改進並發明「貨幣」，最主要的目的是什麼？`,
+        correct: `降低交易時的障礙，讓買賣過程更便利順利`,
+        wrong: [
+          `讓政府能向民眾徵收更多的稅金以增加收入`,
+          `讓每個人都能自由印製鈔票以滿足消費需求`,
+          `消除所有商品的價格差異，使物品價值完全相同`
+        ],
+        explain: `貨幣作為普遍接受的交易媒介，解決了以物易物的障礙，大幅提升交易效率。`
+      },
+      {
+        id: 3,
+        stage: 1,
+        topic: `貨幣的特性`,
+        q: `下列何者是一項物品能夠被大眾普遍接受作為「貨幣」時，通常需要具備的特性？`,
+        correct: `容易保存攜帶、規格統一且容易分割`,
+        wrong: [
+          `體積龐大笨重、不易分割且保存期限極短`,
+          `只有少數特定人士才能持有並限制流通`,
+          `必須由塑膠製成且只能透過網路進行交易`
+        ],
+        explain: `良好的貨幣必須具備普遍接受性、價值穩定、易於攜帶保存、同質性（規格統一）與易於分割等特性。`
+      },
+      {
+        id: 4,
+        stage: 1,
+        topic: `商品貨幣`,
+        q: `人類歷史上最早出現的「商品貨幣」，通常具有「本身即是商品且具一定價值」的特性，下列何者屬於商品貨幣？`,
+        correct: `貝殼與黃金`,
+        wrong: [
+          `紙鈔與硬幣`,
+          `信用卡與悠遊卡`,
+          `行動支付與支票`
+        ],
+        explain: `貝殼、牛羊、茶葉、黃金與白銀本身具有實用或裝飾價值，屬於早期常見的商品貨幣。`
+      },
+      {
+        id: 5,
+        stage: 1,
+        topic: `商品貨幣的演變`,
+        q: `早期社會曾使用牛羊、茶葉、貝殼等作為商品貨幣，但後來逐漸被金屬貨幣與紙幣取代，其主要原因為何？`,
+        correct: `商品貨幣常有不易分割、容易腐壞或攜帶不便的問題`,
+        wrong: [
+          `商品貨幣的價值完全由政府強制規定，缺乏市場信心`,
+          `商品貨幣只能用於國際貿易，無法在國內市場使用`,
+          `商品貨幣必須搭配感應式刷卡機才能完成扣款`
+        ],
+        explain: `牛羊會生老病死且難以分割、茶葉易受潮腐壞，因此逐漸被耐久、便攜且易分割的金屬貨幣與紙幣取代。`
+      },
+      {
+        id: 6,
+        stage: 1,
+        topic: `金屬貨幣優點`,
+        q: `在各類早期的商品貨幣中，黃金與白銀比牛羊或茶葉更常被選作交易工具，主要是因為它們具備哪些優點？`,
+        correct: `體積小、保存期限長且容易分割找零`,
+        wrong: [
+          `取得非常容易且在自然界中數量無限`,
+          `由各國政府直接印製並保證其表面面額`,
+          `屬於數位形式，完全不會有失竊的風險`
+        ],
+        explain: `金、銀數量稀少、體積小價值高、不易腐壞且可鑄成不同重量，是極佳的商品貨幣。`
+      },
+      {
+        id: 7,
+        stage: 1,
+        topic: `法定貨幣定義`,
+        q: `由政府負責發行，並以國家法令強制規定其價值的紙鈔與硬幣，稱為什麼貨幣？`,
+        correct: `法定貨幣`,
+        wrong: [
+          `商品貨幣`,
+          `塑膠貨幣`,
+          `虛擬貨幣`
+        ],
+        explain: `法定貨幣（又稱法償貨幣）由政府依法發行並賦予強制清償效力，交易雙方不得拒絕收受。`
+      },
+      {
+        id: 8,
+        stage: 1,
+        topic: `我國國幣`,
+        q: `在我國，由中央銀行發行且在中華民國境內對一切支付具有法償效力的國幣為何？`,
+        correct: `新臺幣`,
+        wrong: [
+          `美元`,
+          `消費券`,
+          `儲值卡`
+        ],
+        explain: `依《中央銀行法》規定，新臺幣由我國中央銀行發行，為中華民國境內具法償效力的國幣。`
+      },
+
+      // Stage 2: 毒蠍 (Q9-Q16)
+      {
+        id: 9,
+        stage: 2,
+        topic: `貨幣法律保障`,
+        q: `依據我國《妨害國幣懲治條例》的規定，若故意損毀幣券致不堪行使者，將會面臨何種處罰？`,
+        correct: `處所損毀幣額五倍以下罰金`,
+        wrong: [
+          `僅予以口頭勸導，無須負任何法律責任`,
+          `沒收所有個人銀行存款並禁止使用信用卡`,
+          `強制要求損毀者親自修復後繼續使用`
+        ],
+        explain: `《妨害國幣懲治條例》第 5 條規定：故意損毀幣券致不堪行使者，處所損毀幣額五倍以下罰金。`
+      },
+      {
+        id: 10,
+        stage: 2,
+        topic: `信用貨幣特性`,
+        q: `現代各國採用的「信用（法定）貨幣」與早期紙幣相比，最主要的差異為何？`,
+        correct: `現代紙幣不可兌換等值黃金或白銀，改由政府信用保證其價值`,
+        wrong: [
+          `現代紙幣全部改由民間企業自由發行，不受政府管制`,
+          `現代紙幣本身就是昂貴的貴金屬，具有極高的商品價值`,
+          `現代紙幣只能用於購買虛擬遊戲點數，無法購買實體商品`
+        ],
+        explain: `現代法定貨幣脫離金本位，紙鈔本身材料價值極低，全憑國家法令與政府信用支撐購買力。`
+      },
+      {
+        id: 11,
+        stage: 2,
+        topic: `貨幣價值的衡量`,
+        q: `在經濟學中，我們如何衡量「貨幣的價值」高低？`,
+        correct: `取決於相同金額的貨幣所能購買到的商品數量`,
+        wrong: [
+          `取決於紙鈔的印刷面積大小與紙張重量`,
+          `取決於鈔票上印製的面額數字是否夠大`,
+          `取決於該國人口總數與領土面積的大小`
+        ],
+        explain: `貨幣的實質價值就是「購買力」，也就是一定金額能換取多少商品與勞務。`
+      },
+      {
+        id: 12,
+        stage: 2,
+        topic: `貨幣升值`,
+        q: `原本50元只能買到一個便當，現在同樣50元卻能買到一個便當加一份小菜，這代表貨幣發生了什麼變化？`,
+        correct: `貨幣升值`,
+        wrong: [
+          `貨幣貶值`,
+          `通貨膨脹`,
+          `信用破產`
+        ],
+        explain: `相同的貨幣金額能買到比以前更多的商品，表示貨幣的購買力上升，即「貨幣升值」。`
+      },
+      {
+        id: 13,
+        stage: 2,
+        topic: `貨幣貶值`,
+        q: `當相同金額的貨幣所能購買到的商品數量比以前減少時，代表貨幣出現了何種情況？`,
+        correct: `貨幣貶值`,
+        wrong: [
+          `貨幣升值`,
+          `通貨緊縮`,
+          `匯率上升`
+        ],
+        explain: `物價上漲使同樣的錢能買到的東西變少，代表貨幣購買力下降，即「貨幣貶值」。`
+      },
+      {
+        id: 14,
+        stage: 2,
+        topic: `通貨膨脹成因`,
+        q: `若政府發行的貨幣數量超過市場上流通所需的數量，最可能對經濟生活造成什麼影響？`,
+        correct: `造成物價持續上漲，貨幣購買力下降`,
+        wrong: [
+          `造成物價大幅下跌，民眾的購買力提升`,
+          `讓每個人都變得更富有，生活水準大幅提高`,
+          `使國內所有商品都能免費提供給民眾使用`
+        ],
+        explain: `過多貨幣追逐有限的商品時，會推升整體物價水準，引發通貨膨脹與貨幣貶值。`
+      },
+      {
+        id: 15,
+        stage: 2,
+        topic: `惡性通貨膨脹`,
+        q: `非洲國家辛巴威曾因長期惡性通貨膨脹，發行面額高達100兆的紙鈔卻只能買到3顆雞蛋，這說明了什麼現象？`,
+        correct: `貨幣發行量失控導致貨幣嚴重貶值，民眾對貨幣失去信心`,
+        wrong: [
+          `面額越大的紙鈔在國際市場上越具有強勢的購買力`,
+          `雞蛋屬於法定貨幣，因此價格比紙鈔更加穩定`,
+          `該國採取貨幣緊縮政策，導致市面上現金嚴重不足`
+        ],
+        explain: `濫發貨幣使面額失去意義，貨幣急速貶值、民眾不再信任該國貨幣，是惡性通膨的典型案例。`
+      },
+      {
+        id: 16,
+        stage: 2,
+        topic: `通膨與價值儲存`,
+        q: `南美國家阿根廷因通貨膨脹嚴重，許多民眾領到薪水後立刻去搶購家電或民生物資來保值，這是因為貨幣的哪項功能不被信任？`,
+        correct: `價值儲存`,
+        wrong: [
+          `交易媒介`,
+          `債務清償`,
+          `價值衡量`
+        ],
+        explain: `當貨幣持續大幅貶值時，把錢存起來反而縮水，民眾會失去對貨幣「價值儲存」功能的信心。`
+      },
+
+      // Stage 3: 惡鬼 (Q17-Q24)
+      {
+        id: 17,
+        stage: 3,
+        topic: `通貨緊縮`,
+        q: `當一個經濟體的整體物價在某一期間內持續下跌，且在外流通的錢變少、錢能買到的東西變多時，稱為什麼現象？`,
+        correct: `通貨緊縮`,
+        wrong: [
+          `通貨膨脹`,
+          `貨幣貶值`,
+          `惡性通膨`
+        ],
+        explain: `整體物價持續下跌、市場流通貨幣減少、購買力上升，在經濟學上稱為「通貨緊縮」。`
+      },
+      {
+        id: 18,
+        stage: 3,
+        topic: `中央銀行職責`,
+        q: `我國的中央銀行被稱為「銀行的銀行」，下列何者是中央銀行最重要的核心職責之一？`,
+        correct: `發行新臺幣並調節資金供給，維持物價與金融穩定`,
+        wrong: [
+          `直接向一般民眾推銷信用卡並收取高額循環利息`,
+          `代替所有出口商與進口商決定商品的市場售價`,
+          `發行可在超商搭車與小額消費的企業專用儲值卡`
+        ],
+        explain: `中央銀行負責發行國幣、管理外匯存底並運用貨幣政策調節市場資金，以維持物價與金融穩定。`
+      },
+      {
+        id: 19,
+        stage: 3,
+        topic: `貨幣緊縮政策`,
+        q: `當中央銀行認為市場上資金過多、可能引發通貨膨脹時，最可能採取下列哪一項「貨幣緊縮政策」來降溫？`,
+        correct: `提高重貼現率、調高存款準備率或在公開市場賣出票券`,
+        wrong: [
+          `降低重貼現率、調降存款準備率並在公開市場買入票券`,
+          `大量印製新鈔票並免費發放給所有國內民眾`,
+          `鼓勵銀行放寬貸款條件，讓民眾盡情借錢消費`
+        ],
+        explain: `升息（提高重貼現率）、調高存款準備率或賣出債券，都能收回市場過多資金，抑制通膨。`
+      },
+      {
+        id: 20,
+        stage: 3,
+        topic: `貨幣功能・交易媒介`,
+        q: `人們在日常生活中拿出現金購買飲料或食物，此時貨幣主要發揮了哪一項最基本的功能？`,
+        correct: `交易媒介`,
+        wrong: [
+          `價值儲存`,
+          `債務清償`,
+          `信用擴張`
+        ],
+        explain: `在買賣現場以貨幣直接交換商品或服務，是貨幣最基本的「交易媒介」功能。`
+      },
+      {
+        id: 21,
+        stage: 3,
+        topic: `貨幣功能・價值儲存`,
+        q: `農夫將辛苦種植的高麗菜賣掉換成現金存起來，以避免蔬菜放久腐壞而失去價值，這展現了貨幣的何種功能？`,
+        correct: `價值儲存`,
+        wrong: [
+          `交易媒介`,
+          `價值衡量`,
+          `債務清償`
+        ],
+        explain: `將容易腐壞的商品轉換成可長期保存的貨幣，保留購買力供未來使用，體現「價值儲存」功能。`
+      },
+      {
+        id: 22,
+        stage: 3,
+        topic: `貨幣功能・價值衡量`,
+        q: `商店在架上的飲料標示「20元」、餅乾標示「35元」，讓顧客能清楚比較商品價格的高低，這發揮了貨幣的何種功能？`,
+        correct: `價值衡量`,
+        wrong: [
+          `價值儲存`,
+          `交易媒介`,
+          `債務清償`
+        ],
+        explain: `貨幣作為統一的計價標準（記帳單位），讓各種不同商品的價格得以互相比較，即「價值衡量」功能。`
+      },
+      {
+        id: 23,
+        stage: 3,
+        topic: `貨幣功能・債務清償`,
+        q: `某人因弄壞朋友的筆記型電腦，於是按照約定賠償對方一筆現金，這主要是運用貨幣的哪一項功能？`,
+        correct: `債務清償`,
+        wrong: [
+          `價值儲存`,
+          `價值衡量`,
+          `交易媒介`
+        ],
+        explain: `用來償還借款、支付損害賠償或結清未來應付款項，展現的是貨幣的「債務清償」功能。`
+      },
+      {
+        id: 24,
+        stage: 3,
+        topic: `交易媒介的優勢`,
+        q: `相較於「以物易物」，使用貨幣作為「交易媒介」能大幅提升交易效率的主要原因為何？`,
+        correct: `交易雙方不須受限於彼此是否剛好需要對方的物品`,
+        wrong: [
+          `貨幣不需要任何政府機構管理即可自動產生價值`,
+          `使用貨幣交易時商品永遠不會有任何價格波動`,
+          `貨幣可以無限複製，讓買賣雙方都不必付出代價`
+        ],
+        explain: `有了貨幣作為共同媒介，賣出商品的人不需同時向買方買東西，打破以物易物的雙重巧合限制。`
+      },
+
+      // Stage 4: 巨龍 (Q25-Q32)
+      {
+        id: 25,
+        stage: 4,
+        topic: `貨幣功能・清償房貸`,
+        q: `借款人向銀行貸款買房後，每月按時以新臺幣償還本金與利息，這體現了貨幣作為計算與清償的哪項功能？`,
+        correct: `債務清償`,
+        wrong: [
+          `價值儲存`,
+          `交易媒介`,
+          `商品交換`
+        ],
+        explain: `分期償還銀行貸款本金與利息，屬於延後支付與清償債務的行為，即「債務清償」功能。`
+      },
+      {
+        id: 26,
+        stage: 4,
+        topic: `多元支付・儲值卡`,
+        q: `關於日常生活中常見的「儲值卡」（如悠遊卡、一卡通），下列哪一項敘述是正確的？`,
+        correct: `須先將錢存入卡內，若卡內餘額不足則無法進行交易`,
+        wrong: [
+          `帳戶內不須先存錢，可先消費後再於月底向銀行還款`,
+          `儲值卡本身就是由中央銀行直接發行的法定貨幣`,
+          `每次刷卡消費後，銀行會立刻從活期存款帳戶扣款`
+        ],
+        explain: `儲值卡屬於「先儲值、後消費」的支付工具，必須預先加值，餘額不足便無法付款。`
+      },
+      {
+        id: 27,
+        stage: 4,
+        topic: `多元支付・信用卡`,
+        q: `關於「信用卡」的使用方式與特性，下列哪一項說明最為正確？`,
+        correct: `由發卡銀行先代為支付款項，持卡人再於約定期限內償還`,
+        wrong: [
+          `必須先在卡片晶片內存入足夠現金，才能在商店感應付款`,
+          `卡片遺失或餘額不足時，該卡片會自動轉換成商品貨幣`,
+          `刷卡消費時完全不會產生任何債務，也不需要償還款項`
+        ],
+        explain: `信用卡是「先消費、後付款」的工具，由銀行先代墊款項給特約商店，持卡人之後再依帳單還款。`
+      },
+      {
+        id: 28,
+        stage: 4,
+        topic: `信用卡理財風險`,
+        q: `使用信用卡「先消費、後付款」雖然便利，但若持卡人未在繳款截止日前全額繳清帳單，可能會面臨什麼後果？`,
+        correct: `須支付高額循環利息，嚴重時甚至淪為卡奴並影響信用紀錄`,
+        wrong: [
+          `銀行會自動免除剩餘款項，並免費贈送額外信用額度`,
+          `持卡人只能改用「以物易物」的方式向發卡銀行還款`,
+          `該張信用卡會立刻變成儲值卡，不須再償還任何欠款`
+        ],
+        explain: `未全額繳清卡費會啟動高額循環利息，不僅增加債務負擔，也會傷害個人聯徵信用紀錄。`
+      },
+      {
+        id: 29,
+        stage: 4,
+        topic: `簽帳金融卡 vs 信用卡`,
+        q: `「簽帳金融卡」與「信用卡」皆可用於刷卡消費，兩者最主要的差異為何？`,
+        correct: `簽帳金融卡消費時即時從存款帳戶扣款；信用卡則由銀行先代墊款項`,
+        wrong: [
+          `簽帳金融卡只能用於出國購買外幣；信用卡只能在國內搭乘捷運`,
+          `簽帳金融卡會收取高額的循環利息；信用卡則永遠不會產生利息`,
+          `簽帳金融卡屬於法定貨幣；信用卡屬於早期的商品貨幣`
+        ],
+        explain: `簽帳金融卡連結個人銀行活存帳戶「有多少花多少、即時扣款」；信用卡則是「先消費、後還款」。`
+      },
+      {
+        id: 30,
+        stage: 4,
+        topic: `支付工具的經濟學地位`,
+        q: `儲值卡、信用卡與行動支付等多元支付方式讓生活更方便，但它們在經濟學上是否屬於真正的貨幣？`,
+        correct: `否，它們不具完整的貨幣功能，最終仍須以法定貨幣完成付款`,
+        wrong: [
+          `是，因為只要能用來買東西的塑膠卡片或手機都稱為法定貨幣`,
+          `是，它們與黃金、白銀一樣本身都具有極高的商品價值`,
+          `否，因為它們只能在虛擬網路遊戲中使用，無法購買實體商品`
+        ],
+        explain: `信用卡、儲值卡與行動支付僅是「支付工具（媒介）」，最終帳單或加值仍須以法定貨幣結算。`
+      },
+      {
+        id: 31,
+        stage: 4,
+        topic: `新型支付・BNPL`,
+        q: `近年在年輕族群中出現的「先買後付（BNPL）」新型支付工具，最容易引發哪一項理財隱憂？`,
+        correct: `審核門檻低且當下無掏錢痛感，容易過度消費而無力償還`,
+        wrong: [
+          `必須先存滿高額現金才能註冊，導致資金被長期鎖住`,
+          `只能用來購買民生必需品，無法購買球鞋或手機等商品`,
+          `每次交易都會強制從銀行帳戶扣款，導致帳戶餘額歸零`
+        ],
+        explain: `BNPL 分期付款無須信用卡且門檻較低，容易讓年輕人低估累計欠款，造成過度消費與違約風險。`
+      },
+      {
+        id: 32,
+        stage: 4,
+        topic: `電子支付風險`,
+        q: `隨著行動支付與電子支付普及，我們在享受交易便利的同時，最需要留意下列哪兩項問題？`,
+        correct: `個人資料外洩的資訊安全風險，以及對電力與網路穩定度的依賴`,
+        wrong: [
+          `紙鈔體積過大難以放進皮夾，以及硬幣容易生鏽腐蝕`,
+          `找不到願意交換物品的對象，以及缺乏統一的計價標準`,
+          `銀行拒絕收受新臺幣現金，以及國家強制廢除法定貨幣`
+        ],
+        explain: `數位支付高度依賴網路與電力基礎設施，若發生停電斷網或系統遭駭，將影響交易與個資安全。`
+      },
+
+      // Stage 5: 魔王 (Q33-Q40)
+      {
+        id: 33,
+        stage: 5,
+        topic: `數位金融資安防範`,
+        q: `為了防範使用手機銀行或電子支付時發生個人資料外洩的風險，專家通常建議採取下列何種做法？`,
+        correct: `取消自動登入與記住密碼的功能，並在交易完成後務必登出`,
+        wrong: [
+          `將所有帳戶密碼設定為相同的出生年月日，方便快速登入`,
+          `經常點擊不明簡訊附帶的短連結，以隨時更新支付軟體`,
+          `在公共場所使用免費且無密碼的網路進行大額轉帳交易`
+        ],
+        explain: `保護電子支付安全應關閉自動登入、定期更換高強度密碼、不點不明連結，且避免用公共免費 Wi-Fi 轉帳。`
+      },
+      {
+        id: 34,
+        stage: 5,
+        topic: `匯率定義`,
+        q: `在國際貿易與跨國交流中，用來表示「兩國貨幣兌換比率」的概念稱為什麼？`,
+        correct: `匯率`,
+        wrong: [
+          `利率`,
+          `通貨膨脹率`,
+          `存款準備率`
+        ],
+        explain: `匯率是指一國貨幣兌換另一國貨幣的比率（外匯價格），是國際貿易與旅遊的重要基準。`
+      },
+      {
+        id: 35,
+        stage: 5,
+        topic: `外匯需求（買外幣）`,
+        q: `在外匯市場中，下列哪一類對象通常會有「向銀行購買外幣」的需求？`,
+        correct: `想購買國外商品的進口商，或準備出國旅遊、求學的民眾`,
+        wrong: [
+          `將臺灣商品賣到國外的出口商，或來臺觀光的日本旅客`,
+          `只在國內市場使用新臺幣現金購買便當的在地消費者`,
+          `負責在國內印製新臺幣紙鈔與鑄造硬幣的中央銀行`
+        ],
+        explain: `進口商需以外幣支付貨款、出國留學或旅遊者需換取外幣消費，皆會形成對外幣的需求（買外幣）。`
+      },
+      {
+        id: 36,
+        stage: 5,
+        topic: `外匯供給（賣外幣）`,
+        q: `在外匯市場中，下列哪一類對象通常會有「向銀行出售外幣（換回新臺幣）」的需求？`,
+        correct: `將商品銷往國外的臺灣出口商，或來臺灣旅遊的外國觀光客`,
+        wrong: [
+          `準備前往美國留學並需要繳交美元學費的臺灣學生`,
+          `想從國外進口石油與小麥等原物料來臺販售的進口商`,
+          `打算在國內百貨公司使用新臺幣信用卡購物的本地居民`
+        ],
+        explain: `出口商收到國外買家的外幣貨款、外國旅客帶外幣來臺消費，都需要賣出外幣換回新臺幣。`
+      },
+      {
+        id: 37,
+        stage: 5,
+        topic: `匯率變動判讀`,
+        q: `若美元兌換新臺幣的匯率從「1美元兌30元新臺幣」變成「1美元兌32元新臺幣」，這代表新臺幣發生了什麼變化？`,
+        correct: `新臺幣貶值`,
+        wrong: [
+          `新臺幣升值`,
+          `新臺幣購買力大幅提升`,
+          `新臺幣成為強勢貨幣`
+        ],
+        explain: `換取同樣 1 美元需要付出更多新臺幣（30 元增至 32 元），代表新臺幣相對美元「貶值」了。`
+      },
+      {
+        id: 38,
+        stage: 5,
+        topic: `臺幣貶值對貿易影響`,
+        q: `當新臺幣相對於外國貨幣「貶值」時，對我國的國際貿易會產生什麼樣的影響？`,
+        correct: `有利於我國商品出口，但進口國外商品的成本會上升`,
+        wrong: [
+          `有利於我國進口國外商品，但不利於國內廠商出口商品`,
+          `我國進出口貿易的成本與獲利都不會受到任何影響`,
+          `臺灣民眾出國旅遊的機票與住宿費用會變得更加便宜`
+        ],
+        explain: `新臺幣貶值時，我國商品以外幣計價變便宜、出口競爭力提高；但買進國外商品需付更多新臺幣，進口變貴。`
+      },
+      {
+        id: 39,
+        stage: 5,
+        topic: `臺幣升值影響`,
+        q: `若新聞報導指出「近期日圓持續走貶，新臺幣相對升值」，這對臺灣民眾或企業會產生下列何種影響？`,
+        correct: `臺灣民眾赴日旅遊或進口日本商品變得較便宜，有利於進口`,
+        wrong: [
+          `臺灣商品出口到日本市場的價格變低，競爭力大幅提高`,
+          `臺灣進口商購買日本原物料的成本增加，導致物價上漲`,
+          `臺灣民眾用同樣的新臺幣能換到的日圓數量比以前減少`
+        ],
+        explain: `新臺幣升值代表同樣的新臺幣可換到更多日圓，因此出國到日本玩或進口日本貨物都更便宜划算。`
+      },
+      {
+        id: 40,
+        stage: 5,
+        topic: `現金匯率 vs 即期匯率`,
+        q: `銀行牌告匯率區分為「現金匯率」與「即期匯率」，一般而言，民眾拿現鈔交易的現金匯率價格較差，其主要原因為何？`,
+        correct: `銀行持有與保管外幣現鈔需要負擔一定的營運成本`,
+        wrong: [
+          `政府規定使用現鈔交易必須額外繳交高額的貨物稅`,
+          `即期匯率只適用於信用卡消費，不適用於銀行帳戶轉帳`,
+          `外幣現鈔無法在國際市場流通，只能當作商品貨幣收藏`
+        ],
+        explain: `實體外幣現鈔涉及運輸、保險、防偽檢驗與庫存保管等營運成本，因此銀行的現金匯率通常較即期匯率差。`
+      }
+    ];
+
+    // =========================================================================
+    // 2. MONSTER & STAGE CONFIGURATION (5 Stages)
+    // =========================================================================
+    const STAGES = [
+      {
+        stage: 1,
+        key: `wolf`,
+        name: `迷霧野狼`,
+        shortName: `野狼`,
+        theme: `貨幣起源與基本特性（第 1 關）`,
+        maxHp: 100,
+        atk: 15,
+        goldPerCorrect: 20,
+        clearBonus: 30
+      },
+      {
+        stage: 2,
+        key: `scorpion`,
+        name: `赤沙毒蠍`,
+        shortName: `毒蠍`,
+        theme: `貨幣價值與通膨通縮（第 2 關）`,
+        maxHp: 125,
+        atk: 18,
+        goldPerCorrect: 25,
+        clearBonus: 40
+      },
+      {
+        stage: 3,
+        key: `oni`,
+        name: `古林惡鬼`,
+        shortName: `惡鬼`,
+        theme: `中央銀行與貨幣四大功能（第 3 關）`,
+        maxHp: 150,
+        atk: 20,
+        goldPerCorrect: 30,
+        clearBonus: 50
+      },
+      {
+        stage: 4,
+        key: `dragon`,
+        name: `熔岩巨龍`,
+        shortName: `巨龍`,
+        theme: `多元支付與數位金融（第 4 關）`,
+        maxHp: 175,
+        atk: 24,
+        goldPerCorrect: 35,
+        clearBonus: 60
+      },
+      {
+        stage: 5,
+        key: `demon`,
+        name: `暗影魔王`,
+        shortName: `魔王`,
+        theme: `資安防範與外匯匯率（最終決戰）`,
+        maxHp: 200,
+        atk: 28,
+        goldPerCorrect: 40,
+        clearBonus: 100
+      }
+    ];
+
+    const SHOP_PRICES = {
+      potion: 30,
+      crystal: 45,
+      talisman: 60
+    };
+
+    // =========================================================================
+    // 3. COLORED-PENCIL SVG ART LIBRARY (Zero emojis, token-styled)
+    // =========================================================================
+    function getSvgDefs() {
+      return `
+        <defs>
+          <pattern id="pencilHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+            <line x1="0" y1="0" x2="0" y2="6" stroke="var(--pencil-ink)" stroke-width="0.9" stroke-opacity="0.14"/>
+          </pattern>
+          <pattern id="pencilHatchGold" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)">
+            <line x1="0" y1="0" x2="0" y2="6" stroke="var(--pencil-gold-deep)" stroke-width="1" stroke-opacity="0.18"/>
+          </pattern>
+        </defs>
+      `;
+    }
+
+    function getHeartIconSvg(size) {
+      const s = size || 30;
+      return `<svg width="${s}" height="${s}" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <path d="M18 31C18 31 5 22.5 5 13.5C5 9.2 8.2 6 12.2 6C14.8 6 17 7.4 18 9.5C19 7.4 21.2 6 23.8 6C27.8 6 31 9.2 31 13.5C31 22.5 18 31 18 31Z" fill="var(--pencil-rose)" stroke="var(--pencil-ink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M10.5 11.5C11.3 10.1 12.6 9.5 14 9.5" stroke="var(--pencil-cream)" stroke-width="2" stroke-linecap="round"/>
+      </svg>`;
+    }
+
+    function getWandIconSvg(size) {
+      const s = size || 30;
+      return `<svg width="${s}" height="${s}" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <path d="M7 29L22 14" stroke="var(--pencil-wood)" stroke-width="4" stroke-linecap="round"/>
+        <path d="M7 29L22 14" stroke="var(--pencil-ink)" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M24 6L25.8 10.4L30.5 10.8L26.9 13.9L28 18.5L24 16L20 18.5L21.1 13.9L17.5 10.8L22.2 10.4L24 6Z" fill="var(--pencil-gold-light)" stroke="var(--pencil-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+        <circle cx="13" cy="11" r="1.5" fill="var(--pencil-magic)"/>
+        <circle cx="29" cy="22" r="1.5" fill="var(--pencil-gold)"/>
+      </svg>`;
+    }
+
+    function getCoinIconSvg(size) {
+      const s = size || 26;
+      return `<svg width="${s}" height="${s}" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <circle cx="18" cy="18" r="13" fill="var(--pencil-gold-light)" stroke="var(--pencil-ink)" stroke-width="2.2"/>
+        <circle cx="18" cy="18" r="9.5" fill="var(--pencil-gold)" stroke="var(--pencil-gold-deep)" stroke-width="1.4" stroke-dasharray="3 2"/>
+        <rect x="14.5" y="14.5" width="7" height="7" rx="1" fill="var(--pencil-cream)" stroke="var(--pencil-ink)" stroke-width="1.6"/>
+      </svg>`;
+    }
+
+    function getPotionSvg(size) {
+      const s = size || 80;
+      return `<svg width="${s}" height="${s}" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+        ${getSvgDefs()}
+        <rect x="33" y="10" width="14" height="8" rx="2" fill="var(--pencil-wood-light)" stroke="var(--pencil-ink)" stroke-width="2.2"/>
+        <path d="M31 18H49V26L59 38C63 43 64 52 60 59C56 66 49 69 40 69C31 69 24 66 20 59C16 52 17 43 21 38L31 26V18Z" fill="var(--pencil-cream)" stroke="var(--pencil-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M22 45C27 42 33 47 40 44C47 41 53 45 58 44C61 50 60 56 57 60C53 64 47 66 40 66C33 66 27 64 23 60C20 56 19 50 22 45Z" fill="var(--pencil-potion-light)" stroke="var(--pencil-potion)" stroke-width="1.8"/>
+        <path d="M23 49C30 47 36 51 43 48C50 45 54 48 58 48C59 54 57 59 53 62C49 65 44 66 40 66C32 66 26 63 23 58C21 55 21 52 23 49Z" fill="var(--pencil-potion)" fill-opacity="0.72"/>
+        <circle cx="34" cy="56" r="2.6" fill="var(--pencil-cream)"/>
+        <circle cx="46" cy="53" r="1.8" fill="var(--pencil-cream)"/>
+        <path d="M28 38L24 44" stroke="var(--pencil-sky)" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M58 22L60 26L64 28L60 30L58 34L56 30L52 28L56 26L58 22Z" fill="var(--pencil-gold-light)" stroke="var(--pencil-ink)" stroke-width="1.5"/>
+      </svg>`;
+    }
+
+    function getCrystalSvg(size) {
+      const s = size || 80;
+      return `<svg width="${s}" height="${s}" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+        ${getSvgDefs()}
+        <ellipse cx="40" cy="65" rx="22" ry="6" fill="var(--pencil-wood-light)" stroke="var(--pencil-ink)" stroke-width="2"/>
+        <polygon points="40,10 56,28 50,62 30,62 24,28" fill="var(--pencil-magic-light)" stroke="var(--pencil-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+        <polygon points="40,10 56,28 40,40" fill="var(--pencil-gold-light)" stroke="var(--pencil-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+        <polygon points="40,40 56,28 50,62 40,62" fill="var(--pencil-magic)" fill-opacity="0.65" stroke="var(--pencil-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+        <polygon points="24,28 40,40 30,62" fill="var(--pencil-rose-light)" fill-opacity="0.7" stroke="var(--pencil-ink)" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M16 20L18 24L22 26L18 28L16 32L14 28L10 26L14 24Z" fill="var(--pencil-gold)" stroke="var(--pencil-ink)" stroke-width="1.3"/>
+        <path d="M64 16L65.5 19.5L69 21L65.5 22.5L64 26L62.5 22.5L59 21L62.5 19.5Z" fill="var(--pencil-gold-light)" stroke="var(--pencil-ink)" stroke-width="1.3"/>
+      </svg>`;
+    }
+
+    function getTalismanSvg(size) {
+      const s = size || 80;
+      return `<svg width="${s}" height="${s}" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+        ${getSvgDefs()}
+        <path d="M27 12H53V58L40 65L27 58V12Z" fill="var(--pencil-gold-light)" stroke="var(--pencil-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M27 12H53V58L40 65L27 58V12Z" fill="url(#pencilHatchGold)"/>
+        <rect x="33" y="8" width="14" height="6" rx="2" fill="var(--pencil-ember)" stroke="var(--pencil-ink)" stroke-width="2"/>
+        <circle cx="40" cy="34" r="10" fill="var(--pencil-cream)" stroke="var(--pencil-ember)" stroke-width="2.2"/>
+        <path d="M40 26V42M32 34H48" stroke="var(--pencil-ember)" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M35 48H45M37 53H43" stroke="var(--pencil-ink)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M40 65V73M36 65L33 72M44 65L47 72" stroke="var(--pencil-ember)" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>`;
+    }
+
+    function getMageSvg(mood) {
+      const isDizzy = mood === 'dizzy';
+      const isVictory = mood === 'victory';
+      return `<svg width="164" height="164" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+        ${getSvgDefs()}
+        <!-- Shadow -->
+        <ellipse cx="86" cy="162" rx="44" ry="9" fill="var(--outline-variant)" fill-opacity="0.55"/>
+        <!-- Cloak -->
+        <path d="M54 114C46 132 45 148 48 156C65 162 108 162 124 155C127 146 125 130 116 114Z" fill="var(--primary)" stroke="var(--pencil-ink)" stroke-width="2.8" stroke-linejoin="round"/>
+        <path d="M54 114C46 132 45 148 48 156C65 162 108 162 124 155C127 146 125 130 116 114Z" fill="url(#pencilHatch)"/>
+        <!-- Scarf / Collar -->
+        <path d="M58 112C70 124 102 124 114 112C110 104 62 104 58 112Z" fill="var(--pencil-gold-light)" stroke="var(--pencil-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+        <!-- Head -->
+        <circle cx="86" cy="86" r="30" fill="var(--pencil-cream)" stroke="var(--pencil-ink)" stroke-width="2.8"/>
+        <!-- Hair -->
+        <path d="M56 82C56 64 72 54 88 54C104 54 116 66 116 84C112 76 105 71 98 71C92 71 88 76 80 76C72 76 62 73 56 82Z" fill="var(--pencil-wood-dark)" stroke="var(--pencil-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+        <!-- Cheeks -->
+        <ellipse cx="67" cy="94" rx="5.5" ry="3.2" fill="var(--pencil-rose)" fill-opacity="0.65"/>
+        <ellipse cx="105" cy="94" rx="5.5" ry="3.2" fill="var(--pencil-rose)" fill-opacity="0.65"/>
+        <!-- Eyes & Mouth -->
+        ${isDizzy ? `
+          <path d="M71 85C73 82 77 82 78 85C79 88 75 90 73 88" stroke="var(--pencil-ink)" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M95 85C97 82 101 82 102 85C103 88 99 90 97 88" stroke="var(--pencil-ink)" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M81 100C84 98 88 98 91 100" stroke="var(--pencil-ink)" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M62 32C67 28 73 30 70 35M104 28C109 24 115 26 112 31" stroke="var(--pencil-gold)" stroke-width="2.2" stroke-linecap="round"/>
+        ` : `
+          <circle cx="75" cy="86" r="4" fill="var(--pencil-ink)"/>
+          <circle cx="97" cy="86" r="4" fill="var(--pencil-ink)"/>
+          <circle cx="76.5" cy="84.5" r="1.4" fill="var(--pencil-cream)"/>
+          <circle cx="98.5" cy="84.5" r="1.4" fill="var(--pencil-cream)"/>
+          <path d="${isVictory ? `M79 97C83 103 89 103 93 97` : `M81 98C84 101 88 101 91 98`}" stroke="var(--pencil-ink)" stroke-width="2.2" stroke-linecap="round"/>
+        `}
+        <!-- Wizard Hat -->
+        <path d="M40 66C65 56 109 56 132 66C124 72 52 72 40 66Z" fill="var(--primary)" stroke="var(--pencil-ink)" stroke-width="2.8" stroke-linejoin="round"/>
+        <path d="M59 61L77 20C80 14 87 14 91 20L113 61Z" fill="var(--primary)" stroke="var(--pencil-ink)" stroke-width="2.8" stroke-linejoin="round"/>
+        <path d="M61 57H111" stroke="var(--pencil-gold)" stroke-width="5" stroke-linecap="round"/>
+        <path d="M86 35L88.5 41L95 41.5L90 45.5L91.5 52L86 48.5L80.5 52L82 45.5L77 41.5L83.5 41Z" fill="var(--pencil-gold-light)" stroke="var(--pencil-ink)" stroke-width="1.6"/>
+        <!-- Magic Wand -->
+        <path d="M124 134L154 88" stroke="var(--pencil-wood)" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M124 134L154 88" stroke="var(--pencil-ink)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M156 72L159.5 80L168 81L161.5 86.5L163.5 95L156 90.5L148.5 95L150.5 86.5L144 81L152.5 80Z" fill="var(--pencil-gold-light)" stroke="var(--pencil-ink)" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="139" cy="70" r="3" fill="var(--pencil-magic-light)" stroke="var(--pencil-magic)" stroke-width="1.5"/>
+        <circle cx="168" cy="102" r="2.5" fill="var(--pencil-gold)"/>
+      </svg>`;
+    }
+
+    function getMonsterSvg(key) {
+      if (key === 'wolf') {
+        return `<svg width="164" height="164" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+          ${getSvgDefs()}
+          <ellipse cx="92" cy="160" rx="52" ry="10" fill="var(--outline-variant)" fill-opacity="0.55"/>
+          <!-- Bushy Tail -->
+          <path d="M126 122C150 112 162 94 156 80C144 84 134 94 128 106Z" fill="var(--pencil-wolf)" stroke="var(--pencil-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+          <!-- Body -->
+          <path d="M54 114C54 96 76 86 102 88C124 90 136 106 134 132L126 154H112L110 136H78L76 154H62L54 114Z" fill="var(--pencil-wolf)" stroke="var(--pencil-ink)" stroke-width="2.8" stroke-linejoin="round"/>
+          <path d="M54 114C54 96 76 86 102 88C124 90 136 106 134 132L126 154H112L110 136H78L76 154H62L54 114Z" fill="url(#pencilHatch)"/>
+          <!-- Fluffy Chest -->
+          <path d="M56 108C62 124 78 128 90 118C84 106 68 102 56 108Z" fill="var(--pencil-wolf-light)" stroke="var(--pencil-ink)" stroke-width="2"/>
+          <!-- Ears -->
+          <polygon points="48,66 42,34 66,52" fill="var(--pencil-wolf)" stroke="var(--pencil-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+          <polygon points="78,52 94,30 96,62" fill="var(--pencil-wolf)" stroke="var(--pencil-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+          <!-- Head -->
+          <path d="M40 84C40 62 58 50 78 52C94 54 102 68 100 84C98 100 82 108 62 106C46 104 38 96 40 84Z" fill="var(--pencil-wolf-light)" stroke="var(--pencil-ink)" stroke-width="2.8"/>
+          <!-- Snout & Eyes -->
+          <path d="M36 86C42 82 54 84 58 92C52 98 42 98 36 86Z" fill="var(--pencil-cream)" stroke="var(--pencil-ink)" stroke-width="2.2"/>
+          <circle cx="38" cy="86" r="4" fill="var(--pencil-ink)"/>
+          <circle cx="61" cy="76" r="4" fill="var(--pencil-gold)"/>
+          <circle cx="61" cy="76" r="2" fill="var(--pencil-ink)"/>
+          <circle cx="80" cy="76" r="4" fill="var(--pencil-gold)"/>
+          <circle cx="80" cy="76" r="2" fill="var(--pencil-ink)"/>
+          <path d="M55 68L67 72M86 68L75 72" stroke="var(--pencil-ink)" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>`;
+      }
+      if (key === 'scorpion') {
+        return `<svg width="164" height="164" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+          ${getSvgDefs()}
+          <ellipse cx="90" cy="158" rx="54" ry="10" fill="var(--outline-variant)" fill-opacity="0.55"/>
+          <!-- Curved Tail -->
+          <path d="M116 118C144 114 156 88 148 64C142 46 122 36 106 44" stroke="var(--pencil-ember)" stroke-width="14" stroke-linecap="round"/>
+          <path d="M116 118C144 114 156 88 148 64C142 46 122 36 106 44" stroke="var(--pencil-ink)" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="10 6"/>
+          <!-- Stinger -->
+          <path d="M108 44C98 40 90 48 96 56C104 54 110 50 108 44Z" fill="var(--pencil-magic-light)" stroke="var(--pencil-ink)" stroke-width="2.4"/>
+          <!-- Legs -->
+          <path d="M62 126L46 146M76 130L64 150M100 130L112 150M114 126L128 146" stroke="var(--pencil-ink)" stroke-width="3.2" stroke-linecap="round"/>
+          <!-- Body -->
+          <ellipse cx="88" cy="116" rx="34" ry="22" fill="var(--pencil-ember)" stroke="var(--pencil-ink)" stroke-width="2.8"/>
+          <ellipse cx="88" cy="116" rx="34" ry="22" fill="url(#pencilHatch)"/>
+          <!-- Pincers -->
+          <path d="M56 110C38 104 30 88 38 74C42 82 48 86 54 84C52 92 56 98 62 102" fill="var(--pencil-gold)" stroke="var(--pencil-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M114 106C128 96 134 80 124 68C122 76 116 80 110 78C112 86 110 94 106 98" fill="var(--pencil-gold)" stroke="var(--pencil-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+          <!-- Eyes -->
+          <circle cx="74" cy="110" r="4.5" fill="var(--pencil-cream)" stroke="var(--pencil-ink)" stroke-width="2"/>
+          <circle cx="94" cy="110" r="4.5" fill="var(--pencil-cream)" stroke="var(--pencil-ink)" stroke-width="2"/>
+          <circle cx="73" cy="110" r="2" fill="var(--pencil-ink)"/>
+          <circle cx="93" cy="110" r="2" fill="var(--pencil-ink)"/>
+          <path d="M68 102L80 105M100 102L88 105" stroke="var(--pencil-ink)" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>`;
+      }
+      if (key === 'oni') {
+        return `<svg width="164" height="164" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+          ${getSvgDefs()}
+          <ellipse cx="90" cy="162" rx="48" ry="9" fill="var(--outline-variant)" fill-opacity="0.55"/>
+          <!-- Wooden Club -->
+          <path d="M126 116L154 58C158 50 166 56 162 64L134 122Z" fill="var(--pencil-wood)" stroke="var(--pencil-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+          <circle cx="146" cy="84" r="2.5" fill="var(--pencil-ink)"/>
+          <circle cx="152" cy="70" r="2.5" fill="var(--pencil-ink)"/>
+          <!-- Body -->
+          <rect x="56" y="96" width="68" height="54" rx="22" fill="var(--pencil-oni)" stroke="var(--pencil-ink)" stroke-width="2.8"/>
+          <rect x="56" y="96" width="68" height="54" rx="22" fill="url(#pencilHatch)"/>
+          <!-- Tiger Sash -->
+          <path d="M58 128H122V144C112 150 68 150 58 144Z" fill="var(--pencil-gold-light)" stroke="var(--pencil-ink)" stroke-width="2.2"/>
+          <path d="M72 130L76 146M92 130L96 146M108 130L112 146" stroke="var(--pencil-ink)" stroke-width="2.6" stroke-linecap="round"/>
+          <!-- Horns -->
+          <path d="M64 56L54 32L74 48Z" fill="var(--pencil-gold-light)" stroke="var(--pencil-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M116 56L126 32L106 48Z" fill="var(--pencil-gold-light)" stroke="var(--pencil-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+          <!-- Head -->
+          <circle cx="90" cy="74" r="30" fill="var(--pencil-oni-light)" stroke="var(--pencil-ink)" stroke-width="2.8"/>
+          <path d="M66 56C78 46 102 46 114 56" stroke="var(--pencil-ink)" stroke-width="6" stroke-linecap="round"/>
+          <!-- Eyes & Fangs -->
+          <circle cx="78" cy="74" r="4" fill="var(--pencil-ink)"/>
+          <circle cx="102" cy="74" r="4" fill="var(--pencil-ink)"/>
+          <path d="M70 65L84 69M110 65L96 69" stroke="var(--pencil-ink)" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M78 90H102" stroke="var(--pencil-ink)" stroke-width="2.6" stroke-linecap="round"/>
+          <polygon points="81,90 85,82 89,90" fill="var(--pencil-cream)" stroke="var(--pencil-ink)" stroke-width="1.6"/>
+          <polygon points="91,90 95,82 99,90" fill="var(--pencil-cream)" stroke="var(--pencil-ink)" stroke-width="1.6"/>
+        </svg>`;
+      }
+      if (key === 'dragon') {
+        return `<svg width="164" height="164" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+          ${getSvgDefs()}
+          <ellipse cx="92" cy="162" rx="52" ry="9" fill="var(--outline-variant)" fill-opacity="0.55"/>
+          <!-- Wings -->
+          <path d="M104 82C134 52 162 56 158 84C144 84 134 92 126 104Z" fill="var(--pencil-ember-light)" stroke="var(--pencil-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+          <path d="M62 84C34 54 14 62 20 88C34 86 46 92 56 104Z" fill="var(--pencil-ember-light)" stroke="var(--pencil-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+          <!-- Tail -->
+          <path d="M114 138C142 142 158 128 156 112" stroke="var(--pencil-ember)" stroke-width="12" stroke-linecap="round"/>
+          <polygon points="156,104 166,114 150,118" fill="var(--pencil-gold)" stroke="var(--pencil-ink)" stroke-width="2"/>
+          <!-- Body -->
+          <ellipse cx="90" cy="122" rx="34" ry="30" fill="var(--pencil-ember)" stroke="var(--pencil-ink)" stroke-width="2.8"/>
+          <ellipse cx="86" cy="126" rx="20" ry="20" fill="var(--pencil-gold-light)" stroke="var(--pencil-ink)" stroke-width="2"/>
+          <path d="M72 120H100M72 132H100" stroke="var(--pencil-gold-deep)" stroke-width="1.8" stroke-linecap="round"/>
+          <!-- Head & Horns -->
+          <path d="M72 52L62 30L80 46Z" fill="var(--pencil-gold)" stroke="var(--pencil-ink)" stroke-width="2.2"/>
+          <path d="M104 52L116 30L98 46Z" fill="var(--pencil-gold)" stroke="var(--pencil-ink)" stroke-width="2.2"/>
+          <ellipse cx="88" cy="74" rx="28" ry="24" fill="var(--pencil-ember)" stroke="var(--pencil-ink)" stroke-width="2.8"/>
+          <ellipse cx="88" cy="74" rx="28" ry="24" fill="url(#pencilHatch)"/>
+          <!-- Eyes & Cute Fire Spark -->
+          <circle cx="77" cy="70" r="4.5" fill="var(--pencil-gold-light)" stroke="var(--pencil-ink)" stroke-width="2"/>
+          <circle cx="99" cy="70" r="4.5" fill="var(--pencil-gold-light)" stroke="var(--pencil-ink)" stroke-width="2"/>
+          <circle cx="77" cy="70" r="2" fill="var(--pencil-ink)"/>
+          <circle cx="99" cy="70" r="2" fill="var(--pencil-ink)"/>
+          <path d="M76 86C84 91 92 91 100 86" stroke="var(--pencil-ink)" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="48" cy="108" r="5" fill="var(--pencil-gold-light)" stroke="var(--pencil-ember)" stroke-width="1.8"/>
+          <circle cx="36" cy="100" r="3" fill="var(--pencil-gold)"/>
+        </svg>`;
+      }
+      // Demon King
+      return `<svg width="164" height="164" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+        ${getSvgDefs()}
+        <ellipse cx="90" cy="162" rx="52" ry="9" fill="var(--outline-variant)" fill-opacity="0.55"/>
+        <!-- Dramatic Cape -->
+        <path d="M40 156L56 84C72 72 108 72 124 84L140 156C122 162 58 162 40 156Z" fill="var(--pencil-demon-cloak)" stroke="var(--pencil-ink)" stroke-width="2.8" stroke-linejoin="round"/>
+        <path d="M40 156L56 84C72 72 108 72 124 84L140 156C122 162 58 162 40 156Z" fill="url(#pencilHatch)"/>
+        <!-- Inner Armor -->
+        <path d="M68 92H112L106 154H74Z" fill="var(--pencil-demon)" stroke="var(--pencil-ink)" stroke-width="2.4"/>
+        <circle cx="90" cy="112" r="8" fill="var(--pencil-gold-light)" stroke="var(--pencil-ink)" stroke-width="2"/>
+        <!-- Head -->
+        <circle cx="90" cy="68" r="24" fill="var(--pencil-demon)" stroke="var(--pencil-ink)" stroke-width="2.8"/>
+        <!-- Crown & Horns -->
+        <path d="M62 52L52 24L74 42L90 22L106 42L128 24L118 52Z" fill="var(--pencil-gold)" stroke="var(--pencil-ink)" stroke-width="2.4" stroke-linejoin="round"/>
+        <!-- Glowing Eyes -->
+        <ellipse cx="80" cy="68" rx="4.5" ry="3" fill="var(--pencil-gold-light)"/>
+        <ellipse cx="100" cy="68" rx="4.5" ry="3" fill="var(--pencil-gold-light)"/>
+        <path d="M72 60L85 64M108 60L95 64" stroke="var(--pencil-cream)" stroke-width="2.2" stroke-linecap="round"/>
+        <!-- Staff -->
+        <path d="M144 156V62" stroke="var(--pencil-wood-dark)" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="144" cy="52" r="11" fill="var(--pencil-magic-light)" stroke="var(--pencil-ink)" stroke-width="2.4"/>
+        <circle cx="144" cy="52" r="5" fill="var(--pencil-magic)"/>
+      </svg>`;
+    }
+
+    function getShopBannerSvg() {
+      return `<svg viewBox="0 0 680 180" fill="none" aria-hidden="true">
+        ${getSvgDefs()}
+        <!-- Wooden Backdrop Beams -->
+        <rect x="30" y="34" width="620" height="132" rx="12" fill="var(--pencil-wood-light)" stroke="var(--pencil-ink)" stroke-width="2.6"/>
+        <rect x="30" y="34" width="620" height="132" rx="12" fill="url(#pencilHatch)"/>
+        <line x1="30" y1="84" x2="650" y2="84" stroke="var(--pencil-wood-dark)" stroke-width="2" stroke-opacity="0.45"/>
+        <line x1="30" y1="126" x2="650" y2="126" stroke="var(--pencil-wood-dark)" stroke-width="2" stroke-opacity="0.45"/>
+        <!-- Awning Stripes -->
+        <path d="M16 38L44 12H636L664 38V58C642 68 618 68 596 58C574 68 550 68 528 58C506 68 482 68 460 58C438 68 414 68 392 58C370 68 346 68 324 58C302 68 278 68 256 58C234 68 210 68 188 58C166 68 142 68 120 58C98 68 74 68 52 58C34 66 22 64 16 58Z" fill="var(--primary)" stroke="var(--pencil-ink)" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M84 12L74 62M152 12L144 62M220 12L214 62M288 12L284 62M356 12V62M424 12L428 62M492 12L498 62M560 12L568 62M616 12L628 62" stroke="var(--pencil-cream)" stroke-width="10" stroke-opacity="0.42"/>
+        <!-- Wooden Signboard -->
+        <rect x="200" y="78" width="280" height="58" rx="10" fill="var(--pencil-cream)" stroke="var(--pencil-wood-dark)" stroke-width="3"/>
+        <text x="340" y="114" text-anchor="middle" fill="var(--pencil-ink)" font-family="Noto Serif TC, serif" font-size="24" font-weight="900">森之木造補給商店</text>
+        <!-- Lanterns -->
+        <line x1="92" y1="62" x2="92" y2="86" stroke="var(--pencil-ink)" stroke-width="2.4"/>
+        <ellipse cx="92" cy="102" rx="16" ry="20" fill="var(--pencil-gold-light)" stroke="var(--pencil-ink)" stroke-width="2.4"/>
+        <ellipse cx="92" cy="102" rx="8" ry="12" fill="var(--pencil-gold)"/>
+        <line x1="588" y1="62" x2="588" y2="86" stroke="var(--pencil-ink)" stroke-width="2.4"/>
+        <ellipse cx="588" cy="102" rx="16" ry="20" fill="var(--pencil-gold-light)" stroke="var(--pencil-ink)" stroke-width="2.4"/>
+        <ellipse cx="588" cy="102" rx="8" ry="12" fill="var(--pencil-gold)"/>
+      </svg>`;
+    }
+
+    function getTrophySvg() {
+      return `<svg width="144" height="144" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+        ${getSvgDefs()}
+        <ellipse cx="80" cy="142" rx="44" ry="8" fill="var(--outline-variant)" fill-opacity="0.5"/>
+        <rect x="52" y="122" width="56" height="16" rx="4" fill="var(--pencil-wood)" stroke="var(--pencil-ink)" stroke-width="2.6"/>
+        <path d="M68 122L72 96H88L92 122Z" fill="var(--pencil-gold)" stroke="var(--pencil-ink)" stroke-width="2.4"/>
+        <path d="M44 36H116L110 78C108 94 94 102 80 102C66 102 52 94 50 78L44 36Z" fill="var(--pencil-gold-light)" stroke="var(--pencil-ink)" stroke-width="2.8" stroke-linejoin="round"/>
+        <path d="M44 36H116L110 78C108 94 94 102 80 102C66 102 52 94 50 78L44 36Z" fill="url(#pencilHatchGold)"/>
+        <path d="M46 46C28 46 26 70 48 74" stroke="var(--pencil-ink)" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M114 46C132 46 134 70 112 74" stroke="var(--pencil-ink)" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M80 48L84.5 58L95 59L87 66.5L89 77L80 71.5L71 77L73 66.5L65 59L75.5 58Z" fill="var(--pencil-gold)" stroke="var(--pencil-ink)" stroke-width="2"/>
+        <circle cx="32" cy="28" r="4" fill="var(--primary)"/>
+        <circle cx="132" cy="30" r="4" fill="var(--pencil-magic)"/>
+      </svg>`;
+    }
+
+    function getBookIconSvg() {
+      return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 5.5C4 4.4 4.9 3.5 6 3.5H12V19.5H6C4.9 19.5 4 20.4 4 21.5V5.5Z" fill="var(--pencil-cream)" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M20 5.5C20 4.4 19.1 3.5 18 3.5H12V19.5H18C19.1 19.5 20 20.4 20 21.5V5.5Z" fill="var(--pencil-cream)" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      </svg>`;
+    }
+
+    // =========================================================================
+    // 4. GAME STATE & PERSISTENCE
+    // =========================================================================
+    const MAX_HP = 100;
+    const BASE_ATK = 25;
+
+    let gameState = createFreshState();
+    let codexFilter = 'all';
+    let isCodexOpen = false;
+    let currentShuffledOptions = [];
+    let currentAnswered = false;
+    let pendingTransition = null; // 'next-q' | 'shop' | 'victory' | 'defeat'
+
+    function createFreshState() {
+      const s1Pool = shuffleArray(QUESTION_BANK.filter(q => q.stage === 1).map(q => q.id));
+      return {
+        phase: 'battle', // 'battle' | 'shop' | 'victory' | 'defeat'
+        stageIndex: 0, // 0..4
+        playerHp: MAX_HP,
+        playerAtk: BASE_ATK,
+        gold: 0,
+        totalGoldEarned: 0,
+        potions: 0,
+        crystals: 0,
+        talismans: 0,
+        monsterHp: STAGES[0].maxHp,
+        stagePool: s1Pool,
+        usedQuestionIds: [],
+        currentQuestionId: s1Pool[0],
+        answerLog: [], // { qId, stage, selectedText, correctText, isCorrect }
+        stagesCleared: 0
+      };
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = temp;
+      }
+      return copy;
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(gameState);
+        }
+      } catch (e) {
+        // Ignore persistence errors gracefully in standalone preview
+      }
+    }
+
+    function getQuestionById(id) {
+      return QUESTION_BANK.find(q => q.id === id) || QUESTION_BANK[0];
+    }
+
+    // Pick next unused question for the current stage (or fallback to any unused question in bank)
+    function pickNextQuestionId(stageNum, usedIds) {
+      const stageUnused = QUESTION_BANK.filter(q => q.stage === stageNum && !usedIds.includes(q.id));
+      if (stageUnused.length > 0) {
+        const picked = stageUnused[Math.floor(Math.random() * stageUnused.length)];
+        return picked.id;
+      }
+      const anyUnused = QUESTION_BANK.filter(q => !usedIds.includes(q.id));
+      if (anyUnused.length > 0) {
+        const picked = anyUnused[Math.floor(Math.random() * anyUnused.length)];
+        return picked.id;
+      }
+      // If all 40 questions were used, prioritize questions from current stage
+      const stageAll = QUESTION_BANK.filter(q => q.stage === stageNum);
+      return stageAll[Math.floor(Math.random() * stageAll.length)].id;
+    }
+
+    // =========================================================================
+    // 5. RENDERING & UI UPDATES
+    // =========================================================================
+    function initStaticIcons() {
+      const heartEl = document.getElementById('hud-icon-heart');
+      const wandEl = document.getElementById('hud-icon-wand');
+      const coinEl = document.getElementById('hud-icon-coin');
+      const bagPotionEl = document.getElementById('bag-icon-potion');
+      const bagTalismanEl = document.getElementById('bag-icon-talisman');
+      const codexIconEl = document.getElementById('codex-btn-icon');
+
+      if (heartEl) heartEl.innerHTML = getHeartIconSvg(32);
+      if (wandEl) wandEl.innerHTML = getWandIconSvg(32);
+      if (coinEl) coinEl.innerHTML = getCoinIconSvg(32);
+      if (bagPotionEl) bagPotionEl.innerHTML = getPotionSvg(26);
+      if (bagTalismanEl) bagTalismanEl.innerHTML = getTalismanSvg(26);
+      if (codexIconEl) codexIconEl.innerHTML = getBookIconSvg();
+
+      const shopBanner = document.getElementById('shop-banner-svg');
+      const artPotion = document.getElementById('shop-art-potion');
+      const artCrystal = document.getElementById('shop-art-crystal');
+      const artTalisman = document.getElementById('shop-art-talisman');
+      if (shopBanner) shopBanner.innerHTML = getShopBannerSvg();
+      if (artPotion) artPotion.innerHTML = getPotionSvg(88);
+      if (artCrystal) artCrystal.innerHTML = getCrystalSvg(88);
+      if (artTalisman) artTalisman.innerHTML = getTalismanSvg(88);
+
+      document.querySelectorAll('.coin-inline').forEach(el => {
+        el.innerHTML = getCoinIconSvg(20);
+      });
+    }
+
+    function renderAll() {
+      renderHeaderProgress();
+      renderHud();
+
+      const viewBattle = document.getElementById('view-battle');
+      const viewShop = document.getElementById('view-shop');
+      const viewResult = document.getElementById('view-result');
+      const viewCodex = document.getElementById('view-codex');
+      const codexLabel = document.getElementById('codex-btn-label');
+
+      if (codexLabel) {
+        codexLabel.textContent = isCodexOpen ? `返回試煉冒險` : `題庫圖鑑 (40題)`;
+      }
+
+      if (viewBattle) viewBattle.classList.add('hidden');
+      if (viewShop) viewShop.classList.add('hidden');
+      if (viewResult) viewResult.classList.add('hidden');
+      if (viewCodex) viewCodex.classList.add('hidden');
+
+      if (isCodexOpen) {
+        if (viewCodex) viewCodex.classList.remove('hidden');
+        renderCodex();
+        return;
+      }
+
+      if (gameState.phase === 'battle') {
+        if (viewBattle) viewBattle.classList.remove('hidden');
+        renderBattleView();
+      } else if (gameState.phase === 'shop') {
+        if (viewShop) viewShop.classList.remove('hidden');
+        renderShopView();
+      } else {
+        if (viewResult) viewResult.classList.remove('hidden');
+        renderResultView();
+      }
+    }
+
+    function renderHeaderProgress() {
+      const wrap = document.getElementById('stage-progress-cells');
+      if (!wrap) return;
+      wrap.innerHTML = STAGES.map((st, idx) => {
+        let cls = 'stage-cell';
+        if (idx < gameState.stagesCleared) cls += ' is-done';
+        else if (idx === gameState.stageIndex && (gameState.phase === 'battle' || gameState.phase === 'shop')) cls += ' is-active';
+        return `<span class="${cls}"><span class="stage-num">${st.stage}</span><span>${st.shortName}</span></span>`;
+      }).join('');
+    }
+
+    function renderHud() {
+      const hpText = document.getElementById('hud-hp-text');
+      const hpFill = document.getElementById('hud-hp-fill');
+      const hpBarWrap = document.getElementById('hud-hp-bar-wrap');
+      const atkText = document.getElementById('hud-atk-text');
+      const goldText = document.getElementById('hud-gold-text');
+      const potionCount = document.getElementById('hud-potion-count');
+      const talismanCount = document.getElementById('hud-talisman-count');
+      const btnPotion = document.getElementById('btn-use-potion');
+
+      if (hpText) hpText.textContent = `${gameState.playerHp} / ${MAX_HP} HP`;
+      if (hpFill) {
+        const pct = Math.max(0, Math.min(100, (gameState.playerHp / MAX_HP) * 100));
+        hpFill.style.width = `${pct}%`;
+        hpFill.classList.remove('is-mid', 'is-low');
+        if (pct <= 30) hpFill.classList.add('is-low');
+        else if (pct <= 60) hpFill.classList.add('is-mid');
+      }
+      if (hpBarWrap) hpBarWrap.setAttribute('aria-valuenow', String(gameState.playerHp));
+      if (atkText) atkText.textContent = `${gameState.playerAtk} 點傷害`;
+      if (goldText) goldText.textContent = `${gameState.gold} 金幣`;
+      if (potionCount) potionCount.textContent = String(gameState.potions);
+      if (talismanCount) talismanCount.textContent = String(gameState.talismans);
+      if (btnPotion) {
+        const canDrink = gameState.potions > 0 && gameState.playerHp < MAX_HP && (gameState.phase === 'battle' || gameState.phase === 'shop');
+        btnPotion.disabled = !canDrink;
+        btnPotion.title = canDrink
+          ? `點擊喝下回血藥水（恢復 40 HP）`
+          : (gameState.potions === 0 ? `背包尚無回血藥水，可於木造商店購買` : `目前生命值已滿`);
+      }
+    }
+
+    function renderBattleView() {
+      const st = STAGES[gameState.stageIndex];
+      const stageBadge = document.getElementById('arena-stage-badge');
+      const stageTheme = document.getElementById('arena-stage-theme');
+      const mageSprite = document.getElementById('mage-sprite');
+      const monsterSprite = document.getElementById('monster-sprite');
+      const monsterName = document.getElementById('monster-name');
+      const monsterHpText = document.getElementById('monster-hp-text');
+      const monsterHpFill = document.getElementById('monster-hp-fill');
+      const monsterAtkSub = document.getElementById('monster-atk-sub');
+
+      if (stageBadge) stageBadge.textContent = `第 ${st.stage} 關・${st.name}`;
+      if (stageTheme) stageTheme.textContent = `主題：${st.theme}`;
+      if (mageSprite) mageSprite.innerHTML = getMageSvg('normal');
+      if (monsterSprite) monsterSprite.innerHTML = getMonsterSvg(st.key);
+      if (monsterName) monsterName.textContent = st.name;
+      if (monsterHpText) monsterHpText.textContent = `${gameState.monsterHp} / ${st.maxHp}`;
+      if (monsterHpFill) {
+        const mPct = Math.max(0, Math.min(100, (gameState.monsterHp / st.maxHp) * 100));
+        monsterHpFill.style.width = `${mPct}%`;
+      }
+      if (monsterAtkSub) monsterAtkSub.textContent = `答錯反擊：${st.atk} HP`;
+
+      renderQuestionPanel(st);
+    }
+
+    function renderQuestionPanel(st) {
+      const q = getQuestionById(gameState.currentQuestionId);
+      const qNumPill = document.getElementById('q-number-pill');
+      const qTopicPill = document.getElementById('q-topic-pill');
+      const qRewardHint = document.getElementById('q-reward-hint');
+      const qStem = document.getElementById('question-stem');
+      const optionsGrid = document.getElementById('options-grid');
+      const feedbackPanel = document.getElementById('feedback-panel');
+
+      if (qNumPill) qNumPill.textContent = `第 ${gameState.answerLog.length + 1} 題（題庫 #${q.id}）`;
+      if (qTopicPill) qTopicPill.textContent = q.topic;
+      if (qRewardHint) qRewardHint.textContent = `答對造成 ${gameState.playerAtk} 傷害・獲得 ${st.goldPerCorrect} 金幣`;
+      if (qStem) qStem.textContent = q.q;
+
+      // Only reshuffle options when rendering an unanswered question
+      if (!currentAnswered) {
+        const rawOptions = [
+          { text: q.correct, isCorrect: true },
+          ...q.wrong.map(w => ({ text: w, isCorrect: false }))
+        ];
+        currentShuffledOptions = shuffleArray(rawOptions);
+        if (feedbackPanel) feedbackPanel.classList.add('hidden');
+      }
+
+      const letters = ['A', 'B', 'C', 'D'];
+      if (optionsGrid) {
+        optionsGrid.innerHTML = currentShuffledOptions.map((opt, idx) => {
+          return `<button type="button" class="option-btn" data-opt-index="${idx}" onclick="submitAnswer(${idx})" ${currentAnswered ? 'disabled' : ''}>
+            <span class="option-letter">${letters[idx]}</span>
+            <span>${escapeHtml(opt.text)}</span>
+          </button>`;
+        }).join('');
+      }
+    }
+
+    function showCombatFloat(text, type) {
+      const el = document.getElementById('combat-float-msg');
+      if (!el) return;
+      el.textContent = text;
+      el.className = `combat-float-msg is-visible is-${type}`;
+    }
+
+    function clearCombatFloat() {
+      const el = document.getElementById('combat-float-msg');
+      if (!el) return;
+      el.className = 'combat-float-msg';
+      el.textContent = '';
+    }
+
+    // =========================================================================
+    // 6. BATTLE INTERACTION HANDLERS (Hoisted function declarations)
+    // =========================================================================
+    function submitAnswer(optIdx) {
+      if (currentAnswered || gameState.phase !== 'battle') return;
+      const chosen = currentShuffledOptions[optIdx];
+      if (!chosen) return;
+
+      currentAnswered = true;
+      const st = STAGES[gameState.stageIndex];
+      const q = getQuestionById(gameState.currentQuestionId);
+      const letters = ['A', 'B', 'C', 'D'];
+      const correctIdx = currentShuffledOptions.findIndex(o => o.isCorrect);
+
+      // Update option button states
+      const allBtns = document.querySelectorAll('#options-grid .option-btn');
+      allBtns.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === correctIdx) btn.classList.add('is-correct');
+        else if (idx === optIdx && !chosen.isCorrect) btn.classList.add('is-wrong');
+      });
+
+      // Record in log
+      if (!gameState.usedQuestionIds.includes(q.id)) {
+        gameState.usedQuestionIds.push(q.id);
+      }
+      gameState.answerLog.push({
+        qId: q.id,
+        stage: st.stage,
+        qText: q.q,
+        selectedText: chosen.text,
+        correctText: q.correct,
+        explain: q.explain,
+        isCorrect: chosen.isCorrect
+      });
+
+      const mageSprite = document.getElementById('mage-sprite');
+      const monsterSprite = document.getElementById('monster-sprite');
+      const mageSub = document.getElementById('mage-status-sub');
+      const feedbackPanel = document.getElementById('feedback-panel');
+      const feedbackTitle = document.getElementById('feedback-title');
+      const feedbackCorrectBox = document.getElementById('feedback-correct-box');
+      const feedbackExplain = document.getElementById('feedback-explain');
+      const btnNext = document.getElementById('btn-next-step');
+
+      let revivedTriggered = false;
+
+      if (chosen.isCorrect) {
+        // Player attacks monster!
+        gameState.monsterHp = Math.max(0, gameState.monsterHp - gameState.playerAtk);
+        gameState.gold += st.goldPerCorrect;
+        gameState.totalGoldEarned += st.goldPerCorrect;
+
+        if (mageSprite) {
+          mageSprite.classList.remove('is-casting');
+          void mageSprite.offsetWidth;
+          mageSprite.classList.add('is-casting');
+        }
+        if (monsterSprite) {
+          monsterSprite.classList.remove('is-hit');
+          void monsterSprite.offsetWidth;
+          monsterSprite.classList.add('is-hit');
+        }
+        if (mageSub) mageSub.textContent = `施法命中！`;
+        showCombatFloat(`-${gameState.playerAtk} 傷害・+${st.goldPerCorrect} 金幣`, 'good');
+
+        if (feedbackPanel) {
+          feedbackPanel.className = 'feedback-panel is-correct';
+        }
+        if (feedbackCorrectBox) feedbackCorrectBox.classList.add('hidden');
+
+        if (gameState.monsterHp <= 0) {
+          gameState.gold += st.clearBonus;
+          gameState.totalGoldEarned += st.clearBonus;
+          gameState.stagesCleared = Math.max(gameState.stagesCleared, st.stage);
+          if (feedbackTitle) {
+            feedbackTitle.textContent = `成功擊敗「${st.name}」！獲得過關獎勵 +${st.clearBonus} 金幣！`;
+          }
+          if (st.stage < STAGES.length) {
+            pendingTransition = 'shop';
+            if (btnNext) btnNext.textContent = `進入木造商店補給`;
+          } else {
+            pendingTransition = 'victory';
+            if (btnNext) btnNext.textContent = `查看最終通關成績`;
+          }
+        } else {
+          pendingTransition = 'next-q';
+          if (feedbackTitle) {
+            feedbackTitle.textContent = `答對了！魔法命中${st.name}造成 ${gameState.playerAtk} 點傷害，獲得 ${st.goldPerCorrect} 金幣！`;
+          }
+          if (btnNext) btnNext.textContent = `下一題繼續攻擊`;
+        }
+      } else {
+        // Monster counter-attacks player!
+        gameState.playerHp = Math.max(0, gameState.playerHp - st.atk);
+
+        if (monsterSprite) {
+          monsterSprite.classList.remove('is-monster-attack');
+          void monsterSprite.offsetWidth;
+          monsterSprite.classList.add('is-monster-attack');
+        }
+        if (mageSprite) {
+          mageSprite.classList.remove('is-hit');
+          void mageSprite.offsetWidth;
+          mageSprite.classList.add('is-hit');
+        }
+
+        // Check Revival Talisman auto-trigger
+        if (gameState.playerHp <= 0 && gameState.talismans > 0) {
+          gameState.talismans -= 1;
+          gameState.playerHp = 50;
+          revivedTriggered = true;
+          if (mageSub) mageSub.textContent = `復活符守護成功！`;
+          showCombatFloat(`受到 ${st.atk} 傷害 → 復活符發動！恢復 50 HP`, 'heal');
+        } else if (gameState.playerHp <= 0) {
+          if (mageSprite) mageSprite.innerHTML = getMageSvg('dizzy');
+          if (mageSub) mageSub.textContent = `體力耗盡…`;
+          showCombatFloat(`-${st.atk} HP（體力歸零）`, 'bad');
+        } else {
+          if (mageSub) mageSub.textContent = `被反擊了！`;
+          showCombatFloat(`-${st.atk} HP`, 'bad');
+        }
+
+        if (feedbackPanel) {
+          feedbackPanel.className = 'feedback-panel is-wrong';
+        }
+        if (feedbackCorrectBox) {
+          feedbackCorrectBox.classList.remove('hidden');
+          feedbackCorrectBox.textContent = `正確答案：${letters[correctIdx]}. ${q.correct}`;
+        }
+
+        if (revivedTriggered) {
+          if (feedbackTitle) {
+            feedbackTitle.textContent = `答錯扣血 ${st.atk} 點導致歸零，但身上的「復活符」立刻發動，恢復至 50 HP！`;
+          }
+          pendingTransition = 'next-q';
+          if (btnNext) btnNext.textContent = `振作精神，繼續下一題`;
+        } else if (gameState.playerHp <= 0) {
+          if (feedbackTitle) {
+            feedbackTitle.textContent = `答錯並受到 ${st.atk} 點傷害，見習魔法師體力耗盡了…`;
+          }
+          pendingTransition = 'defeat';
+          if (btnNext) btnNext.textContent = `查看本次試煉紀錄`;
+        } else {
+          if (feedbackTitle) {
+            feedbackTitle.textContent = `答錯了！${st.name}反擊造成 ${st.atk} 點傷害！`;
+          }
+          pendingTransition = 'next-q';
+          if (btnNext) btnNext.textContent = `下一題繼續挑戰`;
+        }
+      }
+
+      if (feedbackExplain) feedbackExplain.textContent = `公民小筆記：${q.explain}`;
+
+      // Update live monster HP bar & player HUD
+      const monsterHpText = document.getElementById('monster-hp-text');
+      const monsterHpFill = document.getElementById('monster-hp-fill');
+      if (monsterHpText) monsterHpText.textContent = `${gameState.monsterHp} / ${st.maxHp}`;
+      if (monsterHpFill) {
+        const mPct = Math.max(0, Math.min(100, (gameState.monsterHp / st.maxHp) * 100));
+        monsterHpFill.style.width = `${mPct}%`;
+      }
+      renderHud();
+      renderHeaderProgress();
+      persistState();
+    }
+
+    function proceedAfterAnswer() {
+      clearCombatFloat();
+      const mageSub = document.getElementById('mage-status-sub');
+      if (mageSub) mageSub.textContent = `準備施法中`;
+
+      if (pendingTransition === 'shop') {
+        gameState.phase = 'shop';
+        currentAnswered = false;
+        pendingTransition = null;
+        persistState();
+        renderAll();
+        return;
+      }
+
+      if (pendingTransition === 'victory') {
+        gameState.phase = 'victory';
+        currentAnswered = false;
+        pendingTransition = null;
+        persistState();
+        renderAll();
+        return;
+      }
+
+      if (pendingTransition === 'defeat') {
+        gameState.phase = 'defeat';
+        currentAnswered = false;
+        pendingTransition = null;
+        persistState();
+        renderAll();
+        return;
+      }
+
+      // Otherwise next question in current stage
+      const st = STAGES[gameState.stageIndex];
+      gameState.currentQuestionId = pickNextQuestionId(st.stage, gameState.usedQuestionIds);
+      currentAnswered = false;
+      pendingTransition = null;
+      persistState();
+      renderAll();
+    }
+
+    function usePotion() {
+      if (gameState.potions <= 0 || gameState.playerHp >= MAX_HP) return;
+      if (gameState.phase !== 'battle' && gameState.phase !== 'shop') return;
+
+      gameState.potions -= 1;
+      const before = gameState.playerHp;
+      gameState.playerHp = Math.min(MAX_HP, gameState.playerHp + 40);
+      const healed = gameState.playerHp - before;
+
+      if (gameState.phase === 'battle') {
+        showCombatFloat(`喝下回血藥水！+${healed} HP`, 'heal');
+      } else {
+        const shopMsg = document.getElementById('shop-inline-msg');
+        if (shopMsg) shopMsg.textContent = `已飲用回血藥水，恢復 ${healed} HP！`;
+      }
+
+      renderHud();
+      if (gameState.phase === 'shop') renderShopView();
+      persistState();
+    }
+
+    // =========================================================================
+    // 7. WOODEN SHOP LOGIC
+    // =========================================================================
+    function renderShopView() {
+      const clearedStage = STAGES[gameState.stageIndex];
+      const nextStage = STAGES[gameState.stageIndex + 1];
+
+      const headline = document.getElementById('shop-headline');
+      const subtext = document.getElementById('shop-subtext');
+      const ownedPotion = document.getElementById('shop-owned-potion');
+      const ownedCrystal = document.getElementById('shop-owned-crystal');
+      const ownedTalisman = document.getElementById('shop-owned-talisman');
+      const btnBuyPotion = document.getElementById('btn-buy-potion');
+      const btnBuyCrystal = document.getElementById('btn-buy-crystal');
+      const btnBuyTalisman = document.getElementById('btn-buy-talisman');
+      const nextPreview = document.getElementById('shop-next-preview');
+      const btnLeave = document.getElementById('btn-leave-shop');
+
+      if (headline) headline.textContent = `成功擊退「${clearedStage.name}」！歡迎來到森之木造補給商店`;
+      if (subtext) subtext.textContent = `你目前擁有 ${gameState.gold} 金幣與 ${gameState.playerHp} HP，可以選購裝備再出發！`;
+      if (ownedPotion) ownedPotion.textContent = String(gameState.potions);
+      if (ownedCrystal) ownedCrystal.textContent = String(gameState.crystals);
+      if (ownedTalisman) ownedTalisman.textContent = String(gameState.talismans);
+
+      if (btnBuyPotion) btnBuyPotion.disabled = gameState.gold < SHOP_PRICES.potion;
+      if (btnBuyCrystal) btnBuyCrystal.disabled = gameState.gold < SHOP_PRICES.crystal;
+      if (btnBuyTalisman) btnBuyTalisman.disabled = gameState.gold < SHOP_PRICES.talisman;
+
+      if (nextStage) {
+        if (nextPreview) nextPreview.textContent = `下一關預告：第 ${nextStage.stage} 關「${nextStage.name}」（體力 ${nextStage.maxHp} / 反擊 ${nextStage.atk} HP）`;
+        if (btnLeave) btnLeave.textContent = `前往第 ${nextStage.stage} 關・${nextStage.name}`;
+      }
+    }
+
+    function buyShopItem(itemType) {
+      if (gameState.phase !== 'shop') return;
+      const price = SHOP_PRICES[itemType];
+      if (!price || gameState.gold < price) return;
+
+      const shopMsg = document.getElementById('shop-inline-msg');
+      gameState.gold -= price;
+
+      if (itemType === 'potion') {
+        gameState.potions += 1;
+        if (shopMsg) shopMsg.textContent = `購買回血藥水成功！點擊上方背包即可飲用。`;
+      } else if (itemType === 'crystal') {
+        gameState.crystals += 1;
+        gameState.playerAtk += 10;
+        if (shopMsg) shopMsg.textContent = `鑲嵌攻擊水晶！魔法攻擊力提升至 ${gameState.playerAtk}！`;
+      } else if (itemType === 'talisman') {
+        gameState.talismans += 1;
+        if (shopMsg) shopMsg.textContent = `獲得復活符！關鍵時刻將自動守護你。`;
+      }
+
+      renderHud();
+      renderShopView();
+      persistState();
+    }
+
+    function enterNextStageFromShop() {
+      if (gameState.phase !== 'shop') return;
+      const nextIdx = gameState.stageIndex + 1;
+      if (nextIdx >= STAGES.length) {
+        gameState.phase = 'victory';
+      } else {
+        const nextSt = STAGES[nextIdx];
+        gameState.stageIndex = nextIdx;
+        gameState.monsterHp = nextSt.maxHp;
+        gameState.phase = 'battle';
+        gameState.currentQuestionId = pickNextQuestionId(nextSt.stage, gameState.usedQuestionIds);
+        currentAnswered = false;
+        pendingTransition = null;
+      }
+
+      const shopMsg = document.getElementById('shop-inline-msg');
+      if (shopMsg) shopMsg.textContent = '';
+
+      persistState();
+      renderAll();
+    }
+
+    // =========================================================================
+    // 8. RESULT SCREEN, CODEX & RESET/EXPORT
+    // =========================================================================
+    function renderResultView() {
+      const isVictory = gameState.phase === 'victory';
+      const totalAns = gameState.answerLog.length;
+      const correctAns = gameState.answerLog.filter(a => a.isCorrect).length;
+      const acc = totalAns > 0 ? Math.round((correctAns / totalAns) * 100) : 0;
+
+      const artEl = document.getElementById('result-art-svg');
+      const rankBadge = document.getElementById('result-rank-badge');
+      const titleEl = document.getElementById('result-title');
+      const summaryEl = document.getElementById('result-summary-text');
+
+      if (artEl) artEl.innerHTML = isVictory ? getTrophySvg() : getMageSvg('dizzy');
+
+      let rankText = `見習冒險者`;
+      if (isVictory) {
+        if (acc >= 90) rankText = `S 級・公民大賢者`;
+        else if (acc >= 75) rankText = `A 級・金牌魔法師`;
+        else rankText = `B 級・勇氣過關者`;
+      } else {
+        rankText = `試煉中斷・歡迎重新挑戰`;
+      }
+
+      if (rankBadge) rankBadge.textContent = rankText;
+      if (titleEl) {
+        titleEl.textContent = isVictory
+          ? `恭喜通關！成功征服五大魔物試煉！`
+          : `在第 ${STAGES[gameState.stageIndex].stage} 關「${STAGES[gameState.stageIndex].name}」體力耗盡了`;
+      }
+      if (summaryEl) {
+        summaryEl.textContent = isVictory
+          ? `見習魔法師小貝憑藉扎實的「貨幣與金融」公民知識擊敗暗影魔王！請檢視下方各關卡表現與錯題筆記。`
+          : `別氣餒！檢視下方的錯題解答與公民小筆記後，點擊「重新挑戰 5 關試煉」再出發吧！`;
+      }
+
+      const resAcc = document.getElementById('res-accuracy');
+      const resCounts = document.getElementById('res-counts');
+      const resStages = document.getElementById('res-stages');
+      const resGold = document.getElementById('res-total-gold');
+
+      if (resAcc) resAcc.textContent = `${acc}%`;
+      if (resCounts) resCounts.textContent = `${correctAns} / ${totalAns}`;
+      if (resStages) resStages.textContent = `${gameState.stagesCleared} / 5 關`;
+      if (resGold) resGold.textContent = `${gameState.totalGoldEarned}`;
+
+      // Stage breakdown
+      const breakdownEl = document.getElementById('res-stage-breakdown');
+      if (breakdownEl) {
+        breakdownEl.innerHTML = STAGES.map(st => {
+          const logs = gameState.answerLog.filter(a => a.stage === st.stage);
+          const ok = logs.filter(a => a.isCorrect).length;
+          const pct = logs.length > 0 ? Math.round((ok / logs.length) * 100) : 0;
+          const cleared = st.stage <= gameState.stagesCleared;
+          return `<div class="stage-summary-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong>第 ${st.stage} 關・${st.shortName}</strong>
+              <span class="q-topic-pill">${cleared ? `已過關` : `未過關`}</span>
+            </div>
+            <div style="font-size: 0.85rem; color: var(--on-surface-variant);">${st.theme}</div>
+            <div style="font-family: var(--font-mono); font-weight: 700; color: var(--primary);">
+              ${logs.length > 0 ? `答對 ${ok}/${logs.length} (${pct}%)` : `尚未作答`}
+            </div>
+          </div>`;
+        }).join('');
+      }
+
+      // Wrong & Answer Log
+      const wrongLogs = gameState.answerLog.filter(a => !a.isCorrect);
+      const wrongCountLabel = document.getElementById('res-wrong-count-label');
+      const reviewList = document.getElementById('res-review-list');
+
+      if (wrongCountLabel) {
+        wrongCountLabel.textContent = wrongLogs.length > 0
+          ? `共 ${wrongLogs.length} 題答錯（優先顯示於上方）`
+          : `太強了！本次作答全部正確，零失誤！`;
+      }
+
+      const orderedLogs = [
+        ...wrongLogs,
+        ...gameState.answerLog.filter(a => a.isCorrect)
+      ];
+
+      if (reviewList) {
+        if (orderedLogs.length === 0) {
+          reviewList.innerHTML = `<p style="color: var(--on-surface-variant);">尚未有任何作答紀錄。</p>`;
+        } else {
+          reviewList.innerHTML = orderedLogs.map((item, idx) => {
+            return `<div class="review-item ${item.isCorrect ? 'is-correct-log' : 'is-wrong-log'}">
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px;">
+                <span style="font-weight:700;">#${item.qId}（第 ${item.stage} 關）</span>
+                <span style="font-weight:700; color: ${item.isCorrect ? 'var(--primary)' : 'var(--error)'};">
+                  ${item.isCorrect ? '答對' : '答錯'}
+                </span>
+              </div>
+              <div style="font-weight:700;">${escapeHtml(item.qText)}</div>
+              ${!item.isCorrect ? `<div style="font-size:0.92rem; color: var(--error);">你的選擇：${escapeHtml(item.selectedText)}</div>` : ''}
+              <div style="font-size:0.92rem; color: var(--primary); font-weight:700;">正確答案：${escapeHtml(item.correctText)}</div>
+              <div style="font-size:0.88rem; color: var(--on-surface-variant);">重點解析：${escapeHtml(item.explain)}</div>
+            </div>`;
+          }).join('');
+        }
+      }
+    }
+
+    function toggleCodexView() {
+      isCodexOpen = !isCodexOpen;
+      renderAll();
+    }
+
+    function setCodexFilter(filterVal, btnEl) {
+      codexFilter = filterVal;
+      document.querySelectorAll('#codex-filters .filter-pill').forEach(p => p.classList.remove('is-active'));
+      if (btnEl) btnEl.classList.add('is-active');
+      renderCodex();
+    }
+
+    function renderCodex() {
+      const listEl = document.getElementById('codex-list');
+      if (!listEl) return;
+
+      const filtered = codexFilter === 'all'
+        ? QUESTION_BANK
+        : QUESTION_BANK.filter(q => String(q.stage) === codexFilter);
+
+      listEl.innerHTML = filtered.map(q => {
+        return `<article class="review-item is-correct-log">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px;">
+            <span class="q-number-pill">題庫 #${q.id}</span>
+            <span class="q-topic-pill">${q.topic}</span>
+          </div>
+          <div style="font-weight:700; font-size:1.02rem;">${escapeHtml(q.q)}</div>
+          <div style="color: var(--primary); font-weight:700;">正確答案：${escapeHtml(q.correct)}</div>
+          <div style="font-size:0.88rem; color: var(--on-surface-variant);">干擾選項：${q.wrong.map(w => escapeHtml(w)).join(' ／ ')}</div>
+          <div style="font-size:0.9rem; color: var(--on-surface);">重點解析：${escapeHtml(q.explain)}</div>
+        </article>`;
+      }).join('');
+    }
+
+    function handleResetClick(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `確定重來？再按一次確認`;
+        setTimeout(() => {
+          if (btn && btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `重新開始試煉`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `重新開始試煉`;
+      restartEntireGame();
+    }
+
+    function restartEntireGame() {
+      gameState = createFreshState();
+      currentAnswered = false;
+      pendingTransition = null;
+      isCodexOpen = false;
+      clearCombatFloat();
+      persistState();
+      renderAll();
+    }
+
+    function exportWrongNotes() {
+      const wrongLogs = gameState.answerLog.filter(a => !a.isCorrect);
+      const targetLogs = wrongLogs.length > 0 ? wrongLogs : gameState.answerLog;
+      const header = `公民勇士試煉 — 九上公民第5單元複習筆記\n作答題數：${gameState.answerLog.length}，答對：${gameState.answerLog.filter(a => a.isCorrect).length}\n${'='.repeat(40)}\n\n`;
+      const body = targetLogs.length === 0
+        ? `尚無作答紀錄。`
+        : targetLogs.map((item, i) => (
+          `[${i + 1}] 題庫 #${item.qId}（${item.isCorrect ? '答對' : '需複習錯題'}）\n` +
+          `題目：${item.qText}\n` +
+          `正確答案：${item.correctText}\n` +
+          (item.isCorrect ? '' : `你的作答：${item.selectedText}\n`) +
+          `重點解析：${item.explain}\n`
+        )).join('\n----------------------------------------\n\n');
+
+      const content = header + body;
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'civics_unit5_review.txt'
+        });
+      } else {
+        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'civics_unit5_review.txt';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // 9. BOOTSTRAP & STATE RESTORATION
+    // =========================================================================
+    async function initApp() {
+      initStaticIcons();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object' && typeof saved.stageIndex === 'number' && Array.isArray(saved.answerLog)) {
+            gameState = saved;
+            // Guard against mid-transition reloads right after answering
+            if (gameState.phase === 'battle') {
+              if (gameState.playerHp <= 0) {
+                gameState.phase = 'defeat';
+              } else if (gameState.monsterHp <= 0) {
+                gameState.phase = gameState.stageIndex < STAGES.length - 1 ? 'shop' : 'victory';
+              } else if (Array.isArray(gameState.usedQuestionIds) && gameState.usedQuestionIds.includes(gameState.currentQuestionId)) {
+                const st = STAGES[gameState.stageIndex] || STAGES[0];
+                gameState.currentQuestionId = pickNextQuestionId(st.stage, gameState.usedQuestionIds);
+              }
+            }
+          }
+        }
+      } catch (e) {
+        // Fallback to fresh state
+      }
+
+      renderAll();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (e) {
+        // Ignore outside host
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
